@@ -21,4 +21,12 @@
     <ProjectReference Include="..\Persistence\Persistence.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <EditorConfigFiles Remove="C:\Users\monts\source\repos\book-root\BookDiary\.editorconfig" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="C:\Users\monts\source\repos\book-root\BookDiary\.editorconfig" />
+  </ItemGroup>
+
 </Project>
