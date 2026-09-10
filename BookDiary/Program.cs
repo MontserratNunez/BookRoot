@@ -20,6 +20,14 @@ builder.Services.AddInfraestructureLayerIoc();
 
 builder.Services.AddControllersWithViews();
 
+// Fix: email links are cross-site navigations; AntiForgery cookies must be SameSite=Lax
+// so the cookie is sent on the first top-level GET and the subsequent same-origin POST.
+builder.Services.AddAntiforgery(options =>
+{
+    options.Cookie.SameSite = SameSiteMode.Lax;
+    options.Cookie.SecurePolicy = CookieSecurePolicy.Always;
+});
+
 builder.Services.AddMemoryCache();
 
 builder.Services.AddAuthorization();

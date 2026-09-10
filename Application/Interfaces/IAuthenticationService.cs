@@ -11,8 +11,9 @@ namespace Application.Interfaces
         Task<Result<TokenResponseDto>> Login(LoginDto dto);
         Task<Result<bool>> ResendConfirmationEmail(string email);
         Task<Result<bool>> SendPasswordResetEmail(string email);
-        Task<Result<bool>> VerifyTokenHash(string tokenHash, string type);
+        Task<Result<TokenResponseDto>> VerifyTokenHash(string tokenHash, string type);
         Task<Result<bool>> UpdatePassword(string newPassword);
+        Task<Result<bool>> UpdatePassword(string newPassword, string accessToken, string refreshToken);
         Task<Result<bool>> LogOut();
     }
 }

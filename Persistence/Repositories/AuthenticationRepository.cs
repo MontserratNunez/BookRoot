@@ -152,7 +152,7 @@ public class AuthenticationRepository : IAuthenticationRepository
         }
     }
 
-    public async Task<(bool IsSuccess, string? ErrorMessage)> VerifyTokenHash(string tokenHash, string type)
+    public async Task<(bool IsSuccess, string? ErrorMessage, string? AccessToken, string? RefreshToken, string? UserId)> VerifyTokenHash(string tokenHash, string type)
     {
         try
         {
@@ -161,6 +161,7 @@ public class AuthenticationRepository : IAuthenticationRepository
             var supabaseKey = _config["SUPABASE_KEY"];
 
             httpClient.DefaultRequestHeaders.Add("apikey", supabaseKey);
+            httpClient.DefaultRequestHeaders.Authorization = new System.Net.Http.Headers.AuthenticationHeaderValue("Bearer", supabaseKey);
             
             var body = new { token_hash = tokenHash, type = type.ToLower() };
             var content = new System.Net.Http.StringContent(System.Text.Json.JsonSerializer.Serialize(body), System.Text.Encoding.UTF8, "application/json");
@@ -169,13 +170,34 @@ public class AuthenticationRepository : IAuthenticationRepository
             
             if (response.IsSuccessStatusCode)
             {
-                return (true, null);
+                var contentStr = await response.Content.ReadAsStringAsync();
+
+                // Parse manually — the SDK's Session type requires Newtonsoft options to map snake_case
+                using var doc = System.Text.Json.JsonDocument.Parse(contentStr);
+                var root = doc.RootElement;
+
+                var accessToken  = root.TryGetProperty("access_token",  out var atProp)  ? atProp.GetString()  : null;
+                var refreshToken = root.TryGetProperty("refresh_token", out var rtProp)  ? rtProp.GetString()  : null;
+                string? userId   = null;
+
+                if (root.TryGetProperty("user", out var userProp))
+                {
+                    if (userProp.TryGetProperty("id", out var idProp))
+                        userId = idProp.GetString();
+                }
+
+                if (string.IsNullOrEmpty(userId) || string.IsNullOrEmpty(accessToken))
+                    return (false, "La respuesta de Supabase no contiene una sesión válida.", null, null, null);
+
+                return (true, null, accessToken, refreshToken, userId);
             }
-            return (false, "Error verifying token.");
+
+            var errorBody = await response.Content.ReadAsStringAsync();
+            return (false, $"Error verificando token ({(int)response.StatusCode}): {errorBody}", null, null, null);
         }
         catch (Exception ex)
         {
-            return (false, ex.Message);
+            return (false, ex.Message, null, null, null);
         }
     }
 
@@ -189,6 +211,32 @@ public class AuthenticationRepository : IAuthenticationRepository
         }
         catch (Exception)
         {
+            return false;
+        }
+    }
+
+    public async Task<bool> UpdatePassword(string newPassword, string accessToken, string refreshToken)
+    {
+        try
+        {
+            var url = _config["SUPABASE_URL"]!;
+            var key = _config["SUPABASE_KEY"]!;
+
+            var scopedClient = new Supabase.Client(url, key, new Supabase.SupabaseOptions
+            {
+                AutoRefreshToken = false,
+                AutoConnectRealtime = false
+            });
+            await scopedClient.InitializeAsync();
+
+            await scopedClient.Auth.SetSession(accessToken, refreshToken);
+
+            var user = await scopedClient.Auth.Update(new Supabase.Gotrue.UserAttributes { Password = newPassword });
+            return user != null;
+        }
+        catch (Exception ex)
+        {
+            System.Diagnostics.Debug.WriteLine($"Error Supabase UpdatePassword: {ex.Message}");
             return false;
         }
     }

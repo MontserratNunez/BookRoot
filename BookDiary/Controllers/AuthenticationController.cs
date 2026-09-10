@@ -138,13 +138,19 @@ namespace BookDiary.Controllers
                 return RedirectToAction("Login");
                 
             var result = await _service.VerifyTokenHash(token_hash, type);
-            if (!result.IsSuccess)
+            if (!result.IsSuccess || result.Data == null)
             {
-                TempData["ErrorMessage"] = "Token inválido o expirado.";
+                TempData["ErrorMessage"] = result.Message ?? "Token inválido o expirado.";
                 return RedirectToAction("Login");
             }
-            
-            return View();
+
+            var model = new Application.ViewModels.Auth.ResetPasswordViewModel
+            {
+                AccessToken = result.Data.SupabaseAccessToken,
+                RefreshToken = result.Data.SupabaseRefreshToken
+            };
+
+            return View(model);
         }
 
         [HttpPost("/auth/reset-password")]
@@ -153,8 +159,8 @@ namespace BookDiary.Controllers
         {
             if (!ModelState.IsValid)
                 return View(model);
-                
-            var result = await _service.UpdatePassword(model.NewPassword);
+
+            var result = await _service.UpdatePassword(model.NewPassword, model.AccessToken, model.RefreshToken);
             if (!result.IsSuccess)
             {
                 ModelState.AddModelError("", result.Message);

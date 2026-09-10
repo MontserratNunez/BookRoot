@@ -40,13 +40,21 @@ namespace Persistence.Repositories
 
         public async Task<Profile?> GetProfileById(string id)
         {
-            var client = _provider.GetClient();
+            try
+            {
+                var client = _provider.GetClient();
 
-            var response = await client.From<Profile>()
-                .Where(x => x.Id == id)
-                .Single();
+                var response = await client.From<Profile>()
+                    .Where(x => x.Id == id)
+                    .Single();
 
-            return response;
+                return response;
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Debug.WriteLine($"Error GetProfileById: {ex.Message}");
+                return null;
+            }
         }
 
         public async Task<Profile> GetProfileForEdit(string userId)

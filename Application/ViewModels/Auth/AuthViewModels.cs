@@ -25,6 +25,9 @@ namespace Application.ViewModels.Auth
         [Required(ErrorMessage = "Confirme la nueva contraseña")]
         [Compare("NewPassword", ErrorMessage = "Las contraseñas no coinciden")]
         public string ConfirmPassword { get; set; } = string.Empty;
+
+        public string AccessToken { get; set; } = string.Empty;
+        public string RefreshToken { get; set; } = string.Empty;
     }
 
     public class ChangePasswordViewModel

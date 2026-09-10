@@ -44,6 +44,10 @@ namespace BookDiary.Middlewares
             if (!isSupabaseTokenExpired)
             {
                 client.Postgrest.Options.Headers["Authorization"] = $"Bearer {supabaseAccessToken}";
+                if (client.Auth.CurrentSession == null)
+                {
+                    await client.Auth.SetSession(supabaseAccessToken, refreshToken, forceAccessTokenRefresh: false);
+                }
                 await _next(context);
                 return;
             }

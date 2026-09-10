@@ -14,8 +14,9 @@ namespace Domain.Interfaces
 
         Task<bool> ResendConfirmationEmail(string email);
         Task<bool> SendPasswordResetEmail(string email);
-        Task<(bool IsSuccess, string? ErrorMessage)> VerifyTokenHash(string tokenHash, string type);
+        Task<(bool IsSuccess, string? ErrorMessage, string? AccessToken, string? RefreshToken, string? UserId)> VerifyTokenHash(string tokenHash, string type);
         Task<bool> UpdatePassword(string newPassword);
+        Task<bool> UpdatePassword(string newPassword, string accessToken, string refreshToken);
         Task<bool> LogOut();
     }
 }

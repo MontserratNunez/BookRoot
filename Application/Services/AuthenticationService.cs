@@ -178,9 +178,9 @@ namespace Application.Services
             return result;
         }
 
-        public async Task<Result<bool>> VerifyTokenHash(string tokenHash, string type)
+        public async Task<Result<TokenResponseDto>> VerifyTokenHash(string tokenHash, string type)
         {
-            var result = new Result<bool>();
+            var result = new Result<TokenResponseDto>();
             if (string.IsNullOrWhiteSpace(tokenHash) || string.IsNullOrWhiteSpace(type))
             {
                 result.IsSuccess = false;
@@ -189,8 +189,26 @@ namespace Application.Services
             }
 
             var res = await _repo.VerifyTokenHash(tokenHash, type);
-            result.IsSuccess = res.IsSuccess;
-            result.Message = res.IsSuccess ? "Token verificado exitosamente." : res.ErrorMessage ?? "Error al verificar el token.";
+            if (res.IsSuccess)
+            {
+                result.IsSuccess = true;
+                result.Message = "Token verificado exitosamente.";
+                
+                var profile = await _userRepository.GetProfileById(res.UserId!);
+                var jwt = _jwt.Generate(res.UserId!, "", profile?.Username ?? "");
+                
+                result.Data = new TokenResponseDto
+                {
+                    CustomJwt = jwt,
+                    SupabaseAccessToken = res.AccessToken ?? "",
+                    SupabaseRefreshToken = res.RefreshToken ?? ""
+                };
+            }
+            else
+            {
+                result.IsSuccess = false;
+                result.Message = res.ErrorMessage ?? "Error al verificar el token.";
+            }
             return result;
         }
 
@@ -205,6 +223,28 @@ namespace Application.Services
             }
 
             result.IsSuccess = await _repo.UpdatePassword(newPassword);
+            result.Message = result.IsSuccess ? "Contraseña actualizada exitosamente." : "Error al actualizar la contraseña.";
+            return result;
+        }
+
+        public async Task<Result<bool>> UpdatePassword(string newPassword, string accessToken, string refreshToken)
+        {
+            var result = new Result<bool>();
+            if (string.IsNullOrWhiteSpace(newPassword) || newPassword.Length < 6)
+            {
+                result.IsSuccess = false;
+                result.Message = "La contraseña debe tener al menos 6 caracteres.";
+                return result;
+            }
+
+            if (string.IsNullOrWhiteSpace(accessToken))
+            {
+                result.IsSuccess = false;
+                result.Message = "Token de recuperación no válido o expirado.";
+                return result;
+            }
+
+            result.IsSuccess = await _repo.UpdatePassword(newPassword, accessToken, refreshToken);
             result.Message = result.IsSuccess ? "Contraseña actualizada exitosamente." : "Error al actualizar la contraseña.";
             return result;
         }

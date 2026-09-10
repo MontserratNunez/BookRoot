@@ -10,40 +10,41 @@ namespace Persistence
 {
     public static class ServicesRegistration
     {
-        public static void AddPersistenceLayerIoc(this IServiceCollection services, IConfiguration config)
+        public static IServiceCollection AddPersistenceLayerIoc(this IServiceCollection services, IConfiguration config)
         {
             #region Supabase Config
-            var url = config["SUPABASE_URL"];
-            var key = config["SUPABASE_KEY"];
+            var url = config["SUPABASE_URL"]
+                ?? throw new InvalidOperationException("No se encontró la configuración 'SUPABASE_URL'.");
+            var key = config["SUPABASE_KEY"]
+                ?? throw new InvalidOperationException("No se encontró la configuración 'SUPABASE_KEY'.");
 
             var options = new SupabaseOptions
             {
-                AutoRefreshToken = false,
+                AutoRefreshToken = true,
                 AutoConnectRealtime = false
             };
-
 
             services.AddSingleton<Supabase.Client>(provider =>
             {
                 var client = new Supabase.Client(url, key, options);
-
-                client.InitializeAsync().GetAwaiter().GetResult();
-
+                client.InitializeAsync().Wait();
                 return client;
             });
 
+            services.AddSingleton<ISupabaseClientProvider, SupabaseClientProvider>();
             #endregion
 
-            #region Repositories IOC
-            services.AddSingleton<ISupabaseClientProvider, SupabaseClientProvider>();
-            services.AddTransient<IBookRepository, BookRepository>();
-            services.AddTransient<IInteractionRepository, InteractionRepository>();
-            services.AddTransient<IAuthenticationRepository, AuthenticationRepository>();
-            services.AddTransient<IUserRepository, UserRepository>();
-            services.AddTransient<IFollowRepository, FollowRepository>();
-            services.AddTransient<IBookListRepository, BookListRepository>();
-            services.AddTransient<IAchievementRepository, AchievementRepository>();
+            #region Repositories
+            services.AddScoped<IBookRepository, BookRepository>();
+            services.AddScoped<IInteractionRepository, InteractionRepository>();
+            services.AddScoped<IAuthenticationRepository, AuthenticationRepository>();
+            services.AddScoped<IUserRepository, UserRepository>();
+            services.AddScoped<IFollowRepository, FollowRepository>();
+            services.AddScoped<IBookListRepository, BookListRepository>();
+            services.AddScoped<IAchievementRepository, AchievementRepository>();
             #endregion
+
+            return services;
         }
     }
 }

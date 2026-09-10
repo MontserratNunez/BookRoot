@@ -27,6 +27,15 @@
         </div>
     }
 
+    @if (TempData["AuthError"] != null)
+    {
+        <div class="alert alert-warning alert-dismissible fade show d-flex align-items-center gap-2 mb-4 shadow-sm" role="alert" style="border-radius: 8px;">
+            <i class="bi bi-exclamation-triangle-fill flex-shrink-0 fs-5"></i>
+            <div>@TempData["AuthError"]</div>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
     <div class="p-4 rounded bg-white shadow-sm mb-5" style="border: 1px solid var(--br-border);">
         <div class="d-flex align-items-center gap-2 mb-3">
             <i class="bi bi-search text-amber fs-5"></i>
