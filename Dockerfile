@@ -19,5 +19,9 @@ RUN dotnet publish "BookDiary.csproj" -c Release -o /app/publish /p:UseAppHost=f
 
 FROM base AS final
 WORKDIR /app
+
+ENV LANG=C.UTF-8
+ENV LC_ALL=C.UTF-8
+
 COPY --from=build /app/publish .
 ENTRYPOINT ["dotnet", "BookDiary.dll"]
