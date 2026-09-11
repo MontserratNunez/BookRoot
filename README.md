@@ -29,7 +29,7 @@ Link al proyecto: https://bookroot.net
 - [Configuración de Secretos y Entorno](#configuración-de-secretos-y-entorno)
 - [Ejecución del Proyecto](#ejecución-del-proyecto)
 - [Características Principales](#características-principales)
-- [Próximas Funcionalidades](#próximas-funcionalidades-roadmap)
+- [Próximas Funcionalidades](#próximas-funcionalidades)
 
 ---
 
