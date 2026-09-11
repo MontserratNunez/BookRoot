@@ -24,11 +24,12 @@ Link al proyecto: https://bookroot.net
 
 ## Tabla de Contenidos
 
-- [Acerca del Proyecto](#-acerca-del-proyecto)
-- [Capturas de Pantalla](#-capturas-de-pantalla)
-- [Configuración e Instalación](#-configuración-e-instalación)
-- [Características Principales](#-características-principales)
-- [Próximas Funcionalidades](#-próximas-funcionalidades-roadmap)
+- [Acerca del Proyecto](#acerca-del-proyecto)
+- [Capturas de Pantalla](#capturas-de-pantalla)
+- [Configuración de Secretos y Entorno](#configuración-de-secretos-y-entorno)
+- [Ejecución del Proyecto](#ejecución-del-proyecto)
+- [Características Principales](#características-principales)
+- [Próximas Funcionalidades](#próximas-funcionalidades-roadmap)
 
 ---
 
@@ -190,7 +191,7 @@ Abre tu navegador e ingresa a `http://localhost:8080`.
 
 ---
 
-## Próximas Funcionalidades (Roadmap)
+## Próximas Funcionalidades
 
 * [ ] Agregar cantidad de páginas completadas en pendientes.
 * [ ] Agregar lista de deseos.
