@@ -1,3 +1,4 @@
+using Persistence.Demo;
 using Application.Interfaces;
 using Domain.Interfaces;
 using Microsoft.Extensions.Configuration;
@@ -12,6 +13,9 @@ namespace Persistence
     {
         public static IServiceCollection AddPersistenceLayerIoc(this IServiceCollection services, IConfiguration config)
         {
+            if (string.Equals(config["DEMO_MODE"], "true", StringComparison.OrdinalIgnoreCase))
+                return services.AddDemoPersistence(); // sin Supabase: datos en memoria
+
             #region Supabase Config
             var url = config["SUPABASE_URL"]
                 ?? throw new InvalidOperationException("No se encontró la configuración 'SUPABASE_URL'.");

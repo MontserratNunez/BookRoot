@@ -251,10 +251,7 @@
                             }
                             else
                             {
-                                <div class="d-flex flex-column align-items-center justify-content-center h-100 text-muted p-2 text-center">
-                                    <i class="bi bi-journal-text fs-3 text-amber mb-1"></i>
-                                    <span style="font-size: 0.7rem;">Sin portada</span>
-                                </div>
+                                <div class="br-book-cover br-book-cover-sm cover-style-@((slot.Title ?? "").Sum(c => (int)c) % 4 + 1)"><p class="br-book-title">@slot.Title</p></div>
                             }
                             <button type="button"
                                     class="btn-remove-book"
@@ -433,7 +430,7 @@
             if (hasBook) {
                 const imgHtml = data.cover
                     ? `<img src="${data.cover}" alt="Portada" class="top4-cover-img" />`
-                    : `<div class="d-flex flex-column align-items-center justify-content-center h-100 text-muted p-2 text-center"><i class="bi bi-journal-text fs-3 text-amber mb-1"></i><span style="font-size: 0.7rem;">Sin portada</span></div>`;
+                    : `<div class="br-book-cover br-book-cover-sm cover-style-${1 + ([...String(data.title || data.key)].reduce((a, c) => a + c.charCodeAt(0), 0) % 4)}"><p class="br-book-title">${String(data.title || data.key).replace(/[&<>"]/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]))}</p></div>`;
 
                 html += `
                 <div class="top4-cover-card has-book" data-slot="${i + 1}">

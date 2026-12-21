@@ -371,10 +371,7 @@
                 libros.forEach(libro => {
                     const coverHtml = libro.coverUrl
                         ? `<img src="${libro.coverUrl}" alt="${libro.title}" style="width: 100%; height: 100%; object-fit: cover;" />`
-                        : `<div class="d-flex flex-column align-items-center justify-content-center h-100 text-muted p-2 text-center" style="font-size: 0.75rem;">
-                            <i class="bi bi-journal-text fs-3 text-amber mb-1"></i>
-                            <span>Sin Portada</span>
-                           </div>`;
+                        : `<div class="br-book-cover br-book-cover-sm cover-style-${1 + ([...String(libro.title)].reduce((a, c) => a + c.charCodeAt(0), 0) % 4)}"><p class="br-book-title">${String(libro.title).replace(/[&<>"]/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]))}</p></div>`;
 
                     const libroHtml = `
                         <div class="top-book-card">

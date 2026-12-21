@@ -172,7 +172,8 @@ namespace Application.Services
                 }
                 if (string.IsNullOrEmpty(resolvedCover) && !string.IsNullOrEmpty(dbBook.BookWorkKey))
                 {
-                    resolvedCover = $"https://covers.openlibrary.org/b/olid/{dbBook.BookWorkKey}-M.jpg";
+                    // Mismo resultado que antes (olid/{clave}-M.jpg) pero pasando por el servicio, que en modo demo no devuelve portada.
+                    resolvedCover = await _openLibraryService.GetCover(dbBook.BookWorkKey, "M");
                 }
 
                 mostReadBooks.Add(new MostReadBookDto

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>BookRoot · @ViewData["Title"]</title>
+    <meta name="description" content="BookRoot es tu red social para llevar un registro de lecturas, crear listas personalizadas y seguir la actividad de tus amigos." />
+    <meta name="theme-color" content="#6e1f23" />
+
+    <link rel="icon" type="image/x-icon" href="~/favicon.png" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://bookroot.net/" />
+    <meta property="og:title" content="BookRoot - Registra, califica y comparte tus lecturas" />
+    <meta property="og:description" content="Lleva el control de los libros que lees y estás leyendo, califícalos, crea tus listas de libros favoritas y comparte tu actividad de lectura con amigos en BookRoot." />
+    <meta property="og:image" content="https://bookroot.net/images/og-image.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://bookroot.net/" />
+    <meta name="twitter:title" content="BookRoot - Registra, califica y comparte tus lecturas" />
+    <meta name="twitter:description" content="Lleva el control de los libros que lees y estás leyendo, califícalos, crea tus listas de libros favoritas y comparte tu actividad de lectura con amigos en BookRoot." />
+    <meta name="twitter:image" content="https://bookroot.net/images/og-image.png" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..800,0..100;1,9..144,300..800,0..100&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="~/css/landing.css" asp-append-version="true" />
+
+    @* Evita el parpadeo de las animaciones de aparición (el CSP exige nonce en scripts inline). *@
+    <script nonce="@Context.Items["csp-nonce"]">
+        (function () {
+            var d = document.documentElement;
+            d.classList.add('js');
+            try { if (localStorage.getItem('lp-motion') === 'paused') d.classList.add('motion-paused'); } catch (e) { }
+            // Si landing.js no se carga, no dejar el contenido oculto por las animaciones de aparición.
+            window.addEventListener('load', function () { if (!window.__lp) d.classList.remove('js'); });
+        })();
+    </script>
+</head>
+<body>
+    <a class="skip" href="#contenido">Saltar al contenido</a>
+
+    <!-- Símbolos reutilizables -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <defs>
+            <symbol id="leaf" viewBox="0 0 24 24">
+                <path d="M12 1.5c5.6 3.6 8.4 9.6 5.4 15.2-1.2 2.2-3 3.8-5.4 5.8-2.4-2-4.2-3.6-5.4-5.8C3.6 11.1 6.4 5.1 12 1.5z" fill="currentColor" />
+                <path d="M12 5v17M12 11l3.4-2.6M12 15l-3.6-2.4" stroke="rgba(43,24,16,.35)" stroke-width="1" fill="none" stroke-linecap="round" />
+            </symbol>
+            <symbol id="bookmark" viewBox="0 0 24 24">
+                <path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z" fill="currentColor" />
+                <path d="m12 7 1.1 2.3 2.5.3-1.8 1.8.5 2.5L12 12.6 9.7 13.9l.5-2.5L8.4 9.6l2.5-.3z" fill="rgba(0,0,0,.35)" />
+            </symbol>
+            <symbol id="arrow" viewBox="0 0 24 24">
+                <path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+            </symbol>
+        </defs>
+    </svg>
+
+    <header class="nav" id="top">
+        <div class="wrap">
+            <a class="brand" href="~/" aria-label="BookRoot, inicio">
+                <span>BookRoot</span>
+            </a>
+            <nav class="nav__links" aria-label="Principal">
+                <button type="button" class="motion-toggle" id="motion-toggle" aria-label="Pausar animaciones decorativas">
+                    <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5v14M16 5v14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" /></svg>
+                    <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.5v13l11-6.5z" fill="currentColor" /></svg>
+                </button>
+                @if (User.Identity?.IsAuthenticated == true)
+                {
+                    <a class="btn" asp-controller="Home" asp-action="Index">Mi diario</a>
+                }
+                else
+                {
+                    <a class="nav__login" asp-controller="Authentication" asp-action="Login">Iniciar Sesión</a>
+                    <a class="btn" asp-controller="Authentication" asp-action="SignUp">Registrarse</a>
+                }
+            </nav>
+        </div>
+    </header>
+
+    <main id="contenido" tabindex="-1">
+        @RenderBody()
+    </main>
+
+    <footer>
+        <div class="wrap">
+            <div class="foot">
+                <div>
+                    <a class="brand" href="~/"><span>BookRoot</span></a>
+                    <p>Tu diario social de lectura. Registra los libros que has leído, lleva el seguimiento de tus lecturas actuales, califica, crea listas temáticas y comparte con tu comunidad.</p>
+                </div>
+                <div>
+                    <h2>Plataforma</h2>
+                    <nav aria-label="Plataforma">
+                    <ul>
+                        <li><a asp-controller="Authentication" asp-action="SignUp">Crear Cuenta</a></li>
+                        <li><a asp-controller="Authentication" asp-action="Login">Ingresar</a></li>
+                        <li><a href="#caracteristicas">Características</a></li>
+                    </ul>
+                    </nav>
+                </div>
+                <div>
+                    <h2>Legales</h2>
+                    <nav aria-label="Legales">
+                    <ul>
+                        <li><a asp-controller="Public" asp-action="Privacy">Política de Privacidad</a></li>
+                        <li><a asp-controller="Public" asp-action="Terms">Términos del Servicio</a></li>
+                        <li><a asp-controller="Public" asp-action="Attributions">Atribuciones</a></li>
+                    </ul>
+                    </nav>
+                </div>
+            </div>
+            <div class="legal">
+                <span>&copy; 2026 BookRoot. Inspirado para apasionados de la lectura.</span>
+                <span>Potenciado por OpenLibrary API</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="~/js/landing.js" asp-append-version="true"></script>
+</body>
+</html>

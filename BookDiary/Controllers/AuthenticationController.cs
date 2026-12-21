@@ -10,10 +10,12 @@ namespace BookDiary.Controllers
     public class AuthenticationController : Controller
     {
         private readonly IAuthenticationService _service;
+        private readonly bool _demoMode;
 
-        public AuthenticationController(IAuthenticationService service)
+        public AuthenticationController(IAuthenticationService service, IConfiguration configuration)
         {
             _service = service;
+            _demoMode = string.Equals(configuration["DEMO_MODE"], "true", StringComparison.OrdinalIgnoreCase);
         }
 
         public override void OnActionExecuting(ActionExecutingContext context)
@@ -58,6 +60,13 @@ namespace BookDiary.Controllers
             }
 
             
+
+            if (_demoMode)
+            {
+                // Modo demo: la cuenta queda activa al instante, no hay correo que verificar.
+                TempData["SuccessMessage"] = "Cuenta creada. Ya puedes iniciar sesión.";
+                return RedirectToAction("Login");
+            }
 
             return RedirectToAction("CheckEmail");
         }

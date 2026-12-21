@@ -372,3 +372,18 @@ h1, h2, h3, h4, .font-serif {
     .navbar-brand-custom span {
         color: var(--br-amber);
     }
+
+/* Portada simple en CSS para miniaturas (sin imagen): degradado + título centrado */
+.br-book-cover.br-book-cover-sm {
+    padding: 0.6rem 0.5rem;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    overflow: hidden;
+}
+
+.br-book-cover-sm .br-book-title {
+    font-size: 0.8rem;
+    margin: 0;
+    word-break: break-word;
+}

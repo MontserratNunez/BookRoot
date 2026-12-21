@@ -1,0 +1,22 @@
+services:
+  bookdiary:
+    build: .
+    image: bookroot:local
+    env_file: .env
+    environment:
+      ASPNETCORE_HTTPS_PORT: "8443"   # destino de UseHttpsRedirection
+      Kestrel__Certificates__Default__Path: /certs/bookroot.pfx
+    volumes:
+      - ./certs:/certs:ro
+    ports:
+      - "127.0.0.1:8443:8443"   # solo accesible desde tu equipo, por HTTPS
+    read_only: true              # sistema de archivos de solo lectura
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=64m
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 200
+    mem_limit: 512m
+    cpus: 1.0
+    restart: unless-stopped

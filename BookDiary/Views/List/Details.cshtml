@@ -153,10 +153,7 @@
                                 }
                                 else
                                 {
-                                    <div class="d-flex flex-column align-items-center justify-content-center h-100 text-muted p-2 text-center" style="font-size: 0.8rem;">
-                                        <i class="bi bi-journal-text fs-3 text-amber mb-1"></i>
-                                        <span>Sin Portada</span>
-                                    </div>
+                                    <div class="br-book-cover br-book-cover-sm cover-style-@((book.Title ?? "").Sum(c => (int)c) % 4 + 1)"><p class="br-book-title">@book.Title</p></div>
                                 }
                             </div>
 

@@ -12,7 +12,13 @@ using Microsoft.AspNetCore.HttpOverrides;
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
-builder.Services.AddHttpClient<IOpenLibraryService, OpenLibraryService>();
+// DEMO_MODE=true: datos en memoria, sin Supabase, sin OpenLibrary y sin verificación de correo.
+var demoMode = string.Equals(builder.Configuration["DEMO_MODE"], "true", StringComparison.OrdinalIgnoreCase);
+
+if (!demoMode)
+{
+    builder.Services.AddHttpClient<IOpenLibraryService, OpenLibraryService>();
+}
 builder.Services.AddHttpContextAccessor();
 
 builder.Services.AddPersistenceLayerIoc(builder.Configuration);
@@ -168,7 +174,10 @@ app.UseStatusCodePagesWithReExecute("/Error/{0}");
 
 app.UseRouting();
 
-app.UseMiddleware<SupabaseRefreshMiddleware>();
+if (!demoMode)
+{
+    app.UseMiddleware<SupabaseRefreshMiddleware>();
+}
 
 app.UseAuthentication();
 app.UseAuthorization();

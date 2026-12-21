@@ -1,0 +1,37 @@
+# Versión DEMO local: datos de ejemplo en memoria, sin Supabase, sin OpenLibrary y sin verificar correo.
+# Nada se guarda: al parar o reiniciar el contenedor todo vuelve al estado inicial.
+#
+#   docker compose -f docker-compose.demo.yml up --build
+#   -> https://localhost:8444   (usuario demo@bookroot.test / contraseña Demo1234!)
+#
+# Requiere ./certs/bookroot.pfx y su contraseña en .env (Kestrel__Certificates__Default__Password),
+# la misma configuración que docker-compose.yml. Este contenedor NO recibe el .env (ni claves de Supabase).
+name: bookroot-demo
+services:
+  bookdiary-demo:
+    build: .
+    image: bookroot:demo
+    environment:
+      DEMO_MODE: "true"
+      ASPNETCORE_HTTPS_PORT: "8444"   # puerto público, destino de UseHttpsRedirection
+      Kestrel__Certificates__Default__Path: /certs/bookroot.pfx
+      Kestrel__Certificates__Default__Password: ${Kestrel__Certificates__Default__Password:?Falta la contraseña del certificado en .env}
+      # Valores ficticios: solo firman las cookies de esta demo local.
+      Authentication__JwtSecret: demo-only-secret-not-for-production-0123456789abcdef
+      Authentication__ValidAudience: bookroot-demo
+      Authentication__ValidIssuer: bookroot-demo
+      WEB_PAGE_URL: https://localhost:8444
+    volumes:
+      - ./certs:/certs:ro
+    ports:
+      - "127.0.0.1:8444:8443"         # solo accesible desde tu equipo
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=64m
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 200
+    mem_limit: 512m
+    cpus: 1.0
+    restart: "no"

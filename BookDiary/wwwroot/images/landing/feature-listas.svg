@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" role="img" aria-label="Listas personalizadas">
+  <defs>
+    <filter id="sh" x="-10%" y="-10%" width="120%" height="140%"><feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#3d1216" flood-opacity=".25"/></filter>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ece1bd"/><stop offset="1" stop-color="#c9c283"/></linearGradient>
+  </defs>
+  <rect width="640" height="480" fill="url(#bg)"/>
+  <g transform="rotate(-2 320 110)"><rect x="90" y="46" width="460" height="112" rx="14" fill="#fcf5e7" filter="url(#sh)"/>
+    <text x="118" y="84" font-family="Georgia, serif" font-size="22" font-weight="700" fill="#6e1f23">Favoritos</text>
+    <g><rect x="118" y="98" width="30" height="46" fill="#8b2a2f"/><rect x="152" y="104" width="26" height="40" fill="#e0a43a"/><rect x="182" y="96" width="32" height="48" fill="#6f7438"/><rect x="218" y="102" width="28" height="42" fill="#c2561f"/><rect x="250" y="98" width="30" height="46" fill="#5a2a3a"/></g></g>
+  <g><rect x="110" y="178" width="460" height="112" rx="14" fill="#fcf5e7" filter="url(#sh)"/>
+    <text x="138" y="216" font-family="Georgia, serif" font-size="22" font-weight="700" fill="#6e1f23">Pendientes</text>
+    <g><rect x="138" y="230" width="28" height="46" fill="#d9a21f"/><rect x="170" y="236" width="32" height="40" fill="#7a4a2a"/><rect x="206" y="228" width="26" height="48" fill="#8b2a2f"/><rect x="236" y="234" width="30" height="42" fill="#6f7438"/></g></g>
+  <g transform="rotate(1.600 320 370)"><rect x="90" y="310" width="460" height="112" rx="14" fill="#fcf5e7" filter="url(#sh)"/>
+    <text x="118" y="348" font-family="Georgia, serif" font-size="22" font-weight="700" fill="#6e1f23">Ciencia ficción</text>
+    <g><rect x="118" y="362" width="32" height="46" fill="#5a2a3a"/><rect x="154" y="368" width="28" height="40" fill="#e0a43a"/><rect x="186" y="360" width="30" height="48" fill="#c2561f"/><rect x="220" y="366" width="26" height="42" fill="#8b2a2f"/><rect x="250" y="362" width="32" height="46" fill="#6f7438"/><rect x="286" y="368" width="28" height="40" fill="#7a4a2a"/></g></g>
+</svg>

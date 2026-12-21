@@ -254,7 +254,7 @@ namespace Application.Services
 
                 profileResponse.AvatarUrl = $"/images/profile-images/{avatarName}";
 
-                await profileResponse.Update<Profile>();
+                await _userRepository.UpdateProfile(profileResponse);
 
                 result.IsSuccess = true;
                 result.Message = "Imagen de perfil actualizada con éxito.";
