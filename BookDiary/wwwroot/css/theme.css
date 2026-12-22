@@ -1,0 +1,81 @@
+/* ═══════════════════════════════════════════════════════════════
+   BookRoot · Tema sobre Bootstrap 5.1 (solo _Layout)
+   Orden de carga: bootstrap → tokens.css → shell.css → theme.css → components.css
+   Sobrescribe el aspecto de Bootstrap con los tokens de diseño.
+   Las formas (radios, tamaños) de los componentes se rediseñan en V2.
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ───────────── Variables de Bootstrap → tokens ───────────── */
+:root {
+  --bs-primary: #6e1f23;   --bs-primary-rgb: 110, 31, 35;
+  --bs-secondary: #5b4030; --bs-secondary-rgb: 91, 64, 48;
+  --bs-success: #5d6330;   --bs-success-rgb: 93, 99, 48;
+  --bs-danger: #8f1d1d;    --bs-danger-rgb: 143, 29, 29;
+  --bs-warning: #e0a43a;   --bs-warning-rgb: 224, 164, 58;
+  --bs-dark: #2b1810;      --bs-dark-rgb: 43, 24, 16;
+  --bs-light: #efdcbc;     --bs-light-rgb: 239, 220, 188;
+  --bs-white-rgb: 252, 245, 231;
+  --bs-body-color: #2b1810;  --bs-body-color-rgb: 43, 24, 16;
+  --bs-body-bg: #f7ecd9;     --bs-body-bg-rgb: 247, 236, 217;
+  --bs-body-font-family: var(--sans);
+  --bs-font-sans-serif: var(--sans);
+}
+
+/* ───────────── Base ───────────── */
+html { font-size: 100%; position: relative; min-height: 100%; scroll-behavior: smooth; scroll-padding-top: 5.5rem; }   /* 100 %: respeta el tamaño de letra elegido en el navegador (antes 14 px fijos en móvil) */
+body {
+  font-family: var(--sans);
+  font-weight: 400;
+  line-height: 1.65;
+  color: var(--ink);
+  background-color: var(--paper);
+  /* grano de papel: textura ligera sin capas de mezcla (barata de pintar) */
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .35  0 0 0 0 .22  0 0 0 0 .12  0 0 0 .1 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  min-height: 100vh;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+}
+h1, h2, h3, h4, h5, h6 { font-family: var(--serif); font-variation-settings: "SOFT" 70; }
+a { color: var(--burgundy); }
+a:hover { color: var(--burgundy-deep); }
+::selection { background: var(--ochre); color: var(--ink); }
+.text-muted { color: var(--ink-soft) !important; }
+.text-warning { color: var(--rust) !important; }  /* estrellas legibles sobre claro */
+
+/* ───────────── Botones: foco (el resto vive en components.css) ───────────── */
+.btn { font-family: var(--sans); font-weight: 600; }
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-select:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 .2rem rgba(110, 31, 35, .28);
+}
+
+/* ───────────── Formularios ───────────── */
+.form-control, .form-select {
+  color: var(--ink);
+  background-color: #fff9ec;
+  border-color: rgba(43, 24, 16, .55) !important;   /* ≥ 3:1 (WCAG 1.4.11) */
+}
+.form-control::placeholder { color: rgba(43, 24, 16, .6); }
+.form-control:focus, .form-select:focus { color: var(--ink); background-color: #fff9ec; border-color: var(--burgundy) !important; }
+.form-check-input { border-color: rgba(43, 24, 16, .55); }
+.form-check-input:checked { background-color: var(--burgundy); border-color: var(--burgundy); }
+.form-label { font-weight: 600; }
+
+/* ───────────── Alertas ───────────── */
+.alert { border-width: 1px; }
+.alert-success { color: #3c4118; background-color: #f0f2dd; border-color: #b9bf7e; }
+.alert-danger  { color: #6a1d12; background-color: #f8e2dd; border-color: #d9958a; }
+.alert-warning { color: #5c3d05; background-color: #fbefd3; border-color: #e3c07a; }
+.alert-info    { color: #4b3420; background-color: #efe4cf; border-color: #cdb892; }
+.alert-link { color: inherit; }
+
+/* ───────────── Tarjetas, modales, navegación ───────────── */
+.card { background-color: var(--cream); border-color: var(--line); }
+.modal-content { background-color: var(--cream); border-color: var(--line); }
+.nav-pills .nav-link.active, .nav-pills .show > .nav-link { color: var(--cream); background-color: var(--burgundy); border-color: var(--burgundy); }
+.border:not([class*="border-"]), .border-top:not([class*="border-"]), .border-bottom:not([class*="border-"]) { border-color: var(--line) !important; }
+hr { border-color: var(--ink); opacity: .15; }
+
+/* ───────────── Estructura de página ───────────── */
+.page-main { flex: 1 0 auto; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

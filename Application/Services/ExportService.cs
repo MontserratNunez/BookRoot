@@ -25,7 +25,7 @@ namespace Application.Services
             _userRepo = userRepo;
         }
 
-        public async Task<Result<string>> GenerateHtmlExport(string username, string filter, string theme = "floral", DateTime? from = null, DateTime? to = null)
+        public async Task<Result<string>> GenerateHtmlExport(string username, string filter, string theme = "bookroot", DateTime? from = null, DateTime? to = null)
         {
             var result = new Result<string>();
             var userId = _currentUser.UserId;
@@ -95,9 +95,10 @@ namespace Application.Services
 
             return theme?.ToLower() switch
             {
+                "floral" => FloralLayout.Generate(username, grouped, bookDict, filterLabel, totalBooks),
                 "space" => SpaceLayout.Generate(username, grouped, bookDict, filterLabel, totalBooks),
                 "manuscript" => ManuscriptLayout.Generate(username, grouped, bookDict, filterLabel, totalBooks),
-                "floral" or _ => FloralLayout.Generate(username, grouped, bookDict, filterLabel, totalBooks)
+                "bookroot" or _ => BookRootLayout.Generate(username, grouped, bookDict, filterLabel, totalBooks)
             };
         }
     }

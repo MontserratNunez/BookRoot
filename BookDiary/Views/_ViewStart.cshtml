@@ -1,10 +1,4 @@
-﻿@{
-    if (User.Identity != null && User.Identity.IsAuthenticated)
-    {
-        Layout = "_Layout";
-    }
-    else
-    {
-        Layout = "_LayoutAnonymous";
-    }
+@{
+    // Un único layout: la cabecera y el pie cambian según haya sesión o no.
+    Layout = "_Layout";
 }

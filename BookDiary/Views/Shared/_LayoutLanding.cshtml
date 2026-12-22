@@ -26,6 +26,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..800,0..100;1,9..144,300..800,0..100&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="~/css/tokens.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/shell.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/landing.css" asp-append-version="true" />
 
     @* Evita el parpadeo de las animaciones de aparición (el CSP exige nonce en scripts inline). *@
@@ -59,24 +61,24 @@
         </defs>
     </svg>
 
-    <header class="nav" id="top">
-        <div class="wrap">
+    <header class="sitebar" id="top">
+        <div class="wrap sitebar__in">
             <a class="brand" href="~/" aria-label="BookRoot, inicio">
                 <span>BookRoot</span>
             </a>
-            <nav class="nav__links" aria-label="Principal">
+            <nav class="sitebar__links" aria-label="Principal">
                 <button type="button" class="motion-toggle" id="motion-toggle" aria-label="Pausar animaciones decorativas">
                     <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5v14M16 5v14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" /></svg>
                     <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.5v13l11-6.5z" fill="currentColor" /></svg>
                 </button>
                 @if (User.Identity?.IsAuthenticated == true)
                 {
-                    <a class="btn" asp-controller="Home" asp-action="Index">Mi diario</a>
+                    <a class="btn-nav" asp-controller="Home" asp-action="Index">Mi diario</a>
                 }
                 else
                 {
-                    <a class="nav__login" asp-controller="Authentication" asp-action="Login">Iniciar Sesión</a>
-                    <a class="btn" asp-controller="Authentication" asp-action="SignUp">Registrarse</a>
+                    <a class="sitebar__login" asp-controller="Authentication" asp-action="Login">Iniciar Sesión</a>
+                    <a class="btn-nav" asp-controller="Authentication" asp-action="SignUp">Registrarse</a>
                 }
             </nav>
         </div>
@@ -86,40 +88,7 @@
         @RenderBody()
     </main>
 
-    <footer>
-        <div class="wrap">
-            <div class="foot">
-                <div>
-                    <a class="brand" href="~/"><span>BookRoot</span></a>
-                    <p>Tu diario social de lectura. Registra los libros que has leído, lleva el seguimiento de tus lecturas actuales, califica, crea listas temáticas y comparte con tu comunidad.</p>
-                </div>
-                <div>
-                    <h2>Plataforma</h2>
-                    <nav aria-label="Plataforma">
-                    <ul>
-                        <li><a asp-controller="Authentication" asp-action="SignUp">Crear Cuenta</a></li>
-                        <li><a asp-controller="Authentication" asp-action="Login">Ingresar</a></li>
-                        <li><a href="#caracteristicas">Características</a></li>
-                    </ul>
-                    </nav>
-                </div>
-                <div>
-                    <h2>Legales</h2>
-                    <nav aria-label="Legales">
-                    <ul>
-                        <li><a asp-controller="Public" asp-action="Privacy">Política de Privacidad</a></li>
-                        <li><a asp-controller="Public" asp-action="Terms">Términos del Servicio</a></li>
-                        <li><a asp-controller="Public" asp-action="Attributions">Atribuciones</a></li>
-                    </ul>
-                    </nav>
-                </div>
-            </div>
-            <div class="legal">
-                <span>&copy; 2026 BookRoot. Inspirado para apasionados de la lectura.</span>
-                <span>Potenciado por OpenLibrary API</span>
-            </div>
-        </div>
-    </footer>
+    <partial name="_SiteFooter" />
 
     <script src="~/js/landing.js" asp-append-version="true"></script>
 </body>

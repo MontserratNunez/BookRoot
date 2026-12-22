@@ -1,0 +1,63 @@
+@* Layout de las pantallas de acceso: muro de estanterías de fondo + tarjeta crema. Ver docs/desing.md §15. *@
+@{
+    var action = ViewContext.RouteData.Values["action"]?.ToString() ?? "";
+    var onLogin = action == "Login";
+    var pageTitle = ViewData["Title"] is string t && !string.IsNullOrWhiteSpace(t) ? $"{t} · BookRoot" : "BookRoot";
+}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@pageTitle</title>
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#2b1018" />
+    <link rel="icon" type="image/x-icon" href="~/favicon.png" />
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..800,0..100;1,9..144,300..800,0..100&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="~/css/tokens.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/shell.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/theme.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/components.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/auth.css" asp-append-version="true" />
+    <script nonce="@Context.Items["csp-nonce"]">try { if (localStorage.getItem("lp-motion") === "paused") document.documentElement.classList.add("motion-paused"); } catch (e) { }</script>
+</head>
+<body class="auth">
+    <partial name="_Icons" />
+    <a class="skip" href="#contenido">Saltar al contenido</a>
+
+    <div class="auth__bg" aria-hidden="true"></div>
+    <div class="auth__veil" aria-hidden="true"></div>
+
+    <header class="auth__top">
+        <a class="brand" href="~/" aria-label="BookRoot, inicio"><span>BookRoot</span></a>
+        @if (onLogin)
+        {
+            <a class="auth__link" asp-controller="Authentication" asp-action="SignUp">Crear cuenta</a>
+        }
+        else
+        {
+            <a class="auth__link" asp-controller="Authentication" asp-action="Login">Iniciar sesión</a>
+        }
+    </header>
+
+    <main class="auth__main" id="contenido" tabindex="-1">
+        @RenderBody()
+    </main>
+
+    <footer class="auth__foot">
+        <span>&copy; 2026 BookRoot</span>
+        <nav aria-label="Legales">
+            <a asp-controller="Public" asp-action="Privacy">Privacidad</a>·<a asp-controller="Public" asp-action="Terms">Términos</a>·<a asp-controller="Public" asp-action="Attributions">Atribuciones</a>
+        </nav>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js" nonce="@Context.Items["csp-nonce"]"></script>
+    <script src="~/js/ui.js" asp-append-version="true" nonce="@Context.Items["csp-nonce"]"></script>
+    <script src="~/js/auth.js" asp-append-version="true" nonce="@Context.Items["csp-nonce"]"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

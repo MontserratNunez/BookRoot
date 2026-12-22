@@ -1,21 +1,27 @@
-﻿@using Application.ViewModels.User
+@using Application.ViewModels.User
 
 @model List<UserCompletedBookViewModel>
 
 @if (Model != null && Model.Any())
 {
-    <table class="table">
-        <tbody>
-            @foreach (var book in Model)
-            {
-                <tr>
-                    <td><strong>@book.Title</strong>, @book.Author</td>
-                </tr>
-            }
-        </tbody>
-    </table>
+    <ul class="card" style="list-style: none; margin: 0; padding: 0;">
+        @foreach (var book in Model)
+        {
+            <li class="rowbook">
+                <br-cover title="@book.Title" size="sm"></br-cover>
+                <div>
+                    <a class="rowbook__title" href="/Book/Details?bookWorkKey=@Uri.EscapeDataString(book.BookKey ?? "")">@book.Title</a>
+                    <small>@book.Author</small>
+                </div>
+                @if (book.Rating > 0)
+                {
+                    <br-stars value="@book.Rating"></br-stars>
+                }
+            </li>
+        }
+    </ul>
 }
 else
 {
-    <p class="text-muted">Este usuario aún no ha terminado ningún libro.</p>
+    <br-empty icon="book" title="Sin lecturas terminadas"><p>Este usuario aún no ha terminado ningún libro.</p></br-empty>
 }

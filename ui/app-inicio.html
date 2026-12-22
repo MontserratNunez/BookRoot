@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Inicio · BookRoot (prototipo V0)</title>
+  <link rel="icon" type="image/png" href="../BookDiary/wwwroot/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..800,0..100;1,9..144,300..800,0..100&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="app.css" />
+</head>
+<body>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5M5.5 10v10h13V10"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M5 4.5A1.500 1.500 0 0 1 6.500 3H19v15H6.500A1.500 1.500 0 0 0 5 19.500zM5 19.500A1.500 1.500 0 0 0 6.500 21H19v-3"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></symbol>
+    <symbol id="i-journal" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v18M12 8h4M12 12h4"/></symbol>
+    <symbol id="i-logout" viewBox="0 0 24 24"><path d="M10 4H5v16h5M14 8l4 4-4 4M18 12H9"/></symbol>
+    <symbol id="i-pencil" viewBox="0 0 24 24"><path d="m4 20 1-4L16.500 4.500a2.100 2.100 0 0 1 3 3L8 19z"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><path d="M12 7.500V12l3 2"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.500-4.600-7.500-10A4.300 4.300 0 0 1 12 7.600 4.300 4.300 0 0 1 19.500 10c0 5.400-7.500 10-7.500 10z"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.500 4.500 4.500L19 7.500"/></symbol>
+    <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M7 3h10v18l-5-3.500L7 21z"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.500"/><path d="M2.500 20c.4-3.600 3-5.500 6.500-5.500s6.100 1.900 6.500 5.500M17 11a3 3 0 1 0-1-5.800M18 14.800c2 .6 3.300 2.300 3.600 5.200"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v2.500M12 18.500V21M3 12h2.500M18.500 12H21M5.600 5.600l1.800 1.800M16.600 16.600l1.800 1.800M5.600 18.400l1.800-1.800M16.600 7.400l1.800-1.800"/></symbol>
+  </defs></svg>
+
+  <header class="appbar">
+    <div class="wrap">
+      <a class="brand" href="app-inicio.html" aria-label="BookRoot, inicio">BookRoot</a>
+      <nav class="appnav" aria-label="Principal">
+        <a href="app-inicio.html" aria-current="page"><svg class="icon" aria-hidden="true"><use href="#i-home"/></svg><span class="label">Inicio</span></a>
+        <a href="#"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><span class="label">Buscar libros</span></a>
+        <a href="#"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg><span class="label">Mis libros</span></a>
+        <a href="#"><svg class="icon" aria-hidden="true"><use href="#i-list"/></svg><span class="label">Mis listas</span></a>
+        <a href="#"><svg class="icon" aria-hidden="true"><use href="#i-journal"/></svg><span class="label">Diario</span></a>
+      </nav>
+      <a class="userbtn" href="app-perfil.html" ><img src="../BookDiary/wwwroot/images/profile-images/lion.png" alt="" /><span>demo</span></a>
+      <a class="btn btn--soft btn--sm btn--icon" href="#" aria-label="Cerrar sesión" title="Cerrar sesión"><svg class="icon" aria-hidden="true"><use href="#i-logout"/></svg></a>
+    </div>
+  </header>
+
+  <main id="contenido" tabindex="-1">
+    <div class="wrap page">
+      <div class="page__head">
+        <div><span class="eyebrow">Tu rincón de lectura</span><h1 class="display">Inicio</h1></div>
+      </div>
+
+      <div class="alert alert--ok" role="status"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Libro añadido a tu diario.</div>
+
+      <section class="section" aria-labelledby="h-buscar">
+        <h2 id="h-buscar" class="sr-only">Buscar en la plataforma</h2>
+        <form class="card searchbar" role="search" onsubmit="return false">
+          <label class="sr-only" for="tipo">Qué buscar</label>
+          <select class="input" id="tipo"><option>Libros</option><option>Usuarios</option></select>
+          <label class="sr-only" for="q">Buscar</label>
+          <input class="input" id="q" type="search" placeholder="Escribe el nombre del libro o usuario…" />
+          <button class="btn" type="submit"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>Buscar</button>
+        </form>
+      </section>
+
+      <section class="section" aria-labelledby="h-leidos">
+        <div class="section__head">
+          <h2 id="h-leidos">Más leídos del mes</h2>
+          <div class="arrows">
+            <button class="btn btn--soft btn--sm btn--icon" aria-label="Anterior"><svg class="icon" aria-hidden="true"><use href="#i-left"/></svg></button>
+            <button class="btn btn--soft btn--sm btn--icon" aria-label="Siguiente"><svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></button>
+          </div>
+        </div>
+        <div class="slider" tabindex="0" aria-label="Libros más leídos del mes">
+          <a class="slide" href="app-libro.html"><div class="cover cover--wine" aria-hidden="true"><div class="cover__title">El alquimista</div><div class="cover__author">Paulo Coelho</div></div><div class="slide__title">El alquimista</div><div class="slide__meta">Paulo Coelho · <span class="stars" role="img" aria-label="4,6 de 5">★ 4,6</span></div></a>
+          <a class="slide" href="app-libro.html"><div class="cover cover--ochre" aria-hidden="true"><div class="cover__title">La sombra del viento</div><div class="cover__author">Carlos Ruiz Zafón</div></div><div class="slide__title">La sombra del viento</div><div class="slide__meta">Carlos Ruiz Zafón · <span class="stars" role="img" aria-label="4,3 de 5">★ 4,3</span></div></a>
+          <a class="slide" href="app-libro.html"><div class="cover cover--moss" aria-hidden="true"><div class="cover__title">Los juegos del hambre</div><div class="cover__author">Suzanne Collins</div></div><div class="slide__title">Los juegos del hambre</div><div class="slide__meta">Suzanne Collins · <span class="stars" role="img" aria-label="4,0 de 5">★ 4,0</span></div></a>
+          <a class="slide" href="app-libro.html"><div class="cover cover--plum" aria-hidden="true"><div class="cover__title">Fundación</div><div class="cover__author">Isaac Asimov</div></div><div class="slide__title">Fundación</div><div class="slide__meta">Isaac Asimov · <span class="stars" role="img" aria-label="4,4 de 5">★ 4,4</span></div></a>
+          <a class="slide" href="app-libro.html"><div class="cover cover--rust" aria-hidden="true"><div class="cover__title">Rebelión en la granja</div><div class="cover__author">George Orwell</div></div><div class="slide__title">Rebelión en la granja</div><div class="slide__meta">George Orwell · <span class="stars" role="img" aria-label="3,9 de 5">★ 3,9</span></div></a>
+          <a class="slide" href="app-libro.html"><div class="cover cover--brown" aria-hidden="true"><div class="cover__title">El hobbit</div><div class="cover__author">J. R. R. Tolkien</div></div><div class="slide__title">El hobbit</div><div class="slide__meta">J. R. R. Tolkien · <span class="stars" role="img" aria-label="4,8 de 5">★ 4,8</span></div></a>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="h-actividad">
+        <div class="section__head"><h2 id="h-actividad">Actividad de seguidos</h2></div>
+        <div class="feed">
+          <article class="card feed__item"><img class="avatar" src="../BookDiary/wwwroot/images/profile-images/llama.png" alt="" />
+            <div><div class="feed__who"><a href="app-perfil.html">@ana</a><span class="feed__time"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>hace 2 días</span></div>
+            <p class="feed__what">Leyó <a href="app-libro.html">Fundación</a> · <span class="stars" role="img" aria-label="Calificación: 5 de 5">★★★★★</span></p></div></article>
+          <article class="card feed__item"><img class="avatar" src="../BookDiary/wwwroot/images/profile-images/polar-bear.png" alt="" />
+            <div><div class="feed__who"><a href="app-perfil.html">@bruno</a><span class="feed__time"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>hace 4 días</span></div>
+            <p class="feed__what">Leyó <a href="app-libro.html">Rebelión en la granja</a> · <span class="stars" role="img" aria-label="Calificación: 3 de 5">★★★☆☆</span></p></div></article>
+          <article class="card feed__item"><img class="avatar" src="../BookDiary/wwwroot/images/profile-images/snowy-owl.png" alt="" />
+            <div><div class="feed__who"><a href="app-perfil.html">@elena</a><span class="feed__time"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>hace 1 semana</span></div>
+            <p class="feed__what">Leyó <a href="app-libro.html">Dune</a> · <span class="stars" role="img" aria-label="Calificación: 5 de 5">★★★★★</span></p></div></article>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="h-estados">
+        <div class="section__head"><h2 id="h-estados">Estados (propuesta de diseño)</h2><span class="pill">Prototipo</span></div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.2rem">
+          <div class="card feed__item" aria-busy="true" aria-label="Cargando actividad"><div class="skeleton" style="width:40px;height:40px;border-radius:50%"></div><div style="display:grid;gap:.6rem"><div class="skeleton" style="height:14px;width:40%"></div><div class="skeleton" style="height:14px;width:85%"></div></div></div>
+          <div class="empty"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg><strong>Aún no sigues a nadie</strong><span>Cuando sigas a otros lectores, sus lecturas aparecerán aquí.</span><a class="btn btn--sm" href="#">Descubrir lectores</a></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="appfoot">
+    <div class="wrap">
+      <span>&copy; 2026 BookRoot. Inspirado para apasionados de la lectura.</span>
+      <span><a href="#">Privacidad</a><a href="#">Términos</a><a href="#">Atribuciones</a></span>
+    </div>
+  </footer>
+</body></html>

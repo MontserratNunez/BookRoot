@@ -1,0 +1,59 @@
+/* ═══════════════════════════════════════════════════════════════
+   BookRoot · Layout de autenticación (_LayoutAuth)
+   Fondo: muro de estanterías (images/auth-library.svg, decorativo) + velo + tarjeta crema opaca.
+   Orden: bootstrap → tokens → shell → theme → components → auth
+   ═══════════════════════════════════════════════════════════════ */
+body.auth { background: #2b1018; color: var(--cream); display: flex; flex-direction: column; min-height: 100vh; }
+
+.auth__bg { position: fixed; inset: 0; z-index: -2; background: #2b1018 url("../images/auth-library.svg") center / cover no-repeat; }
+.auth__veil {
+  position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(ellipse 60% 68% at 50% 52%, rgba(43, 24, 16, .46) 0%, rgba(43, 24, 16, .58) 55%, rgba(26, 13, 7, .84) 100%),
+    linear-gradient(180deg, rgba(26, 13, 7, .55) 0%, rgba(26, 13, 7, 0) 22%, rgba(26, 13, 7, 0) 78%, rgba(26, 13, 7, .65) 100%);
+}
+
+/* Cabecera transparente sobre el fondo */
+.auth__top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.1rem clamp(1rem, 4vw, 2.5rem); }
+.auth__top .brand { color: var(--cream) !important; text-shadow: 0 2px 14px rgba(0, 0, 0, .6); }
+.auth__link { color: var(--cream) !important; font-size: .8rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; text-decoration: none !important; padding: .55rem .9rem; border-radius: 999px; border: 2px solid rgba(252, 245, 231, .45); background: rgba(43, 24, 16, .45); backdrop-filter: blur(4px); }
+.auth__link:hover { background: var(--cream); color: var(--burgundy-deep) !important; border-color: var(--cream); }
+
+/* Tarjeta */
+.auth__main { flex: 1; display: grid; place-items: center; padding: 1rem 1rem 2.5rem; }
+.auth__card { width: min(460px, 100%); background: var(--cream); color: var(--ink); border-radius: 20px; border: 1px solid rgba(252, 245, 231, .6); padding: clamp(1.6rem, 4vw, 2.4rem); box-shadow: 0 40px 80px -24px rgba(0, 0, 0, .75), 0 0 0 8px rgba(252, 245, 231, .08); }
+.auth__head { text-align: center; margin-bottom: 1.5rem; }
+.auth__head h1 { font-size: clamp(1.9rem, 6vw, 2.5rem); margin: .55rem 0 0; }
+.auth__head .eyebrow::after { content: ""; width: 34px; height: 2px; background: currentColor; border-radius: 2px; }
+.auth__lead { margin: .6rem 0 0; color: var(--ink-soft); font-size: .98rem; }
+.auth__badge { display: inline-grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: color-mix(in srgb, var(--burgundy) 10%, var(--cream)); color: var(--burgundy); }
+.auth__badge .icon { width: 1.9rem; height: 1.9rem; }
+.auth__card .field { margin-bottom: 1.1rem; }
+.auth__card .alert { margin-bottom: 1.2rem; }
+.auth__card .btn { margin-top: .4rem; }
+.auth__forgot { display: block; text-align: right; margin: -.3rem 0 1rem; font-size: .88rem; }
+.auth__card a:not(.btn) { color: var(--burgundy); text-underline-offset: 3px; }
+.auth__alt { margin-top: 1.4rem; padding-top: 1.2rem; border-top: 1px solid var(--line); text-align: center; font-size: .92rem; color: var(--ink-soft); }
+.auth__alt a { font-weight: 700; margin-left: .3rem; }
+.auth__back { display: inline-flex; align-items: center; gap: .4rem; font-weight: 600; font-size: .92rem; }
+.auth__small { margin-top: .9rem; text-align: center; font-size: .85rem; }
+
+/* Pie sobre el fondo */
+.auth__foot { display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem 1.2rem; padding: 0 1rem 1.6rem; font-size: .82rem; }
+.auth__foot span, .auth__foot a { color: rgba(252, 245, 231, .85); text-shadow: 0 1px 8px rgba(0, 0, 0, .8); }
+.auth__foot a { text-decoration: none; margin: 0 .4rem; }
+.auth__foot a:hover { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+.auth :focus-visible { outline-color: var(--burgundy); }
+.auth__top :focus-visible, .auth__foot :focus-visible { outline-color: var(--ochre); }
+
+/* Entrada suave y única (sin animación continua) */
+@media (prefers-reduced-motion: no-preference) {
+  .auth__card { animation: auth-in .6s cubic-bezier(.2, .8, .2, 1) both; }
+  .auth__bg { animation: auth-zoom 1.6s cubic-bezier(.2, .8, .2, 1) both; }
+}
+@keyframes auth-in { from { opacity: 0; transform: translateY(18px) scale(.985); } }
+@keyframes auth-zoom { from { transform: scale(1.06); opacity: .6; } }
+@media (max-width: 620px) {
+  .auth__top .brand { font-size: 1.3rem; }
+  .auth__link { padding: .45rem .75rem; font-size: .72rem; }
+}

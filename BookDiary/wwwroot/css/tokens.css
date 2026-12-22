@@ -1,0 +1,38 @@
+/* ═══════════════════════════════════════════════════════════════
+   BookRoot · Tokens de diseño (fuente única)
+   Referencia: docs/desing.md
+   Lo cargan TODOS los layouts (_Layout y _LayoutLanding).
+   ═══════════════════════════════════════════════════════════════ */
+
+:root {
+  /* ── Color ── */
+  --ink: #2b1810;            /* castaño oscuro: texto principal */
+  --ink-soft: #5b4030;       /* texto secundario */
+  --paper: #f7ecd9;          /* pergamino: fondo de página */
+  --paper-2: #efdcbc;        /* fondo de secciones alternas */
+  --cream: #fcf5e7;          /* superficies claras / texto sobre oscuro */
+  --burgundy: #6e1f23;       /* marca y acción principal */
+  --burgundy-deep: #3d1216;  /* fondos oscuros */
+  --rust: #b4471d;           /* énfasis, estrellas */
+  --orange: #d9722b;         /* acento brillante (no usar como único indicador de foco) */
+  --ochre: #e0a43a;          /* acento dorado */
+  --moss: #5d6330;           /* verde musgo */
+  --danger: #8f1d1d;         /* un único rojo de peligro */
+  --line: rgba(43, 24, 16, .16);
+
+  /* ── Tipografía ── */
+  --serif: "Fraunces", "Iowan Old Style", Georgia, serif;
+  --sans: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* ── Forma ── */
+  --radius: 14px;
+  --shadow: 0 1px 0 rgba(255,255,255,.5) inset, 0 18px 40px -18px rgba(61, 18, 22, .45);
+  --shadow-sm: 0 10px 24px -16px rgba(61, 18, 22, .5);
+
+  /* ── Movimiento (mismas curvas y duraciones que la landing) ── */
+  --ease: cubic-bezier(.2, .8, .2, 1);
+  --t-fast: .2s;
+  --t-med: .4s;
+  --t-slow: .8s;
+
+}

@@ -1,0 +1,57 @@
+@* Pie único de BookRoot. Variante completa (anónimo / landing) y compacta (con sesión). *@
+@{
+    var slim = User.Identity?.IsAuthenticated == true;
+}
+@if (slim)
+{
+    <footer class="sitefoot sitefoot--slim">
+        <div class="container">
+            <div class="sitefoot__legal">
+                <span>&copy; 2026 <strong>BookRoot</strong>. Todos los derechos reservados.</span>
+                <button type="button" class="motion-switch" data-motion-toggle aria-pressed="false">Pausar animaciones decorativas</button>
+                <nav aria-label="Legales">
+                    <a asp-controller="Public" asp-action="Privacy">Privacidad</a>
+                    <a asp-controller="Public" asp-action="Terms">Términos</a>
+                    <a asp-controller="Public" asp-action="Attributions">Atribuciones</a>
+                </nav>
+            </div>
+        </div>
+    </footer>
+}
+else
+{
+    <footer class="sitefoot">
+        <div class="wrap">
+            <div class="sitefoot__grid">
+                <div>
+                    <a class="brand" href="~/"><span>BookRoot</span></a>
+                    <p>Tu diario social de lectura. Registra los libros que has leído, lleva el seguimiento de tus lecturas actuales, califica, crea listas temáticas y comparte con tu comunidad.</p>
+                </div>
+                <div>
+                    <h2>Plataforma</h2>
+                    <nav aria-label="Plataforma">
+                        <ul>
+                            <li><a asp-controller="Authentication" asp-action="SignUp">Crear Cuenta</a></li>
+                            <li><a asp-controller="Authentication" asp-action="Login">Ingresar</a></li>
+                            <li><a href="~/#caracteristicas">Características</a></li>
+                        </ul>
+                    </nav>
+                </div>
+                <div>
+                    <h2>Legales</h2>
+                    <nav aria-label="Legales">
+                        <ul>
+                            <li><a asp-controller="Public" asp-action="Privacy">Política de Privacidad</a></li>
+                            <li><a asp-controller="Public" asp-action="Terms">Términos del Servicio</a></li>
+                            <li><a asp-controller="Public" asp-action="Attributions">Atribuciones</a></li>
+                        </ul>
+                    </nav>
+                </div>
+            </div>
+            <div class="sitefoot__legal">
+                <span>&copy; 2026 BookRoot. Inspirado para apasionados de la lectura.</span>
+                <span>Potenciado por OpenLibrary API</span>
+            </div>
+        </div>
+    </footer>
+}

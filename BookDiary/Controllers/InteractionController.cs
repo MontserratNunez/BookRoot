@@ -37,6 +37,15 @@ namespace BookDiary.Controllers
             {
                 TempData["Error"] = result.Message;
             }
+            else if (dto.Status == Domain.Enums.InteractionStatus.completed)
+            {
+                TempData["Success"] = "¡Lectura registrada! Ya aparece en tu diario.";
+                TempData["Celebrate"] = "read";
+            }
+            else
+            {
+                TempData["Success"] = "Añadido a tus lecturas pendientes.";
+            }
 
             return RedirectToAction("Details", "Book", new { bookWorkKey = dto.BookWorkKey});
         }
@@ -121,6 +130,7 @@ namespace BookDiary.Controllers
             }
 
             TempData["Success"] = result.Message;
+            TempData["Celebrate"] = "read";
             return RedirectToAction(nameof(Lists));
         }
 

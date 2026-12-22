@@ -147,8 +147,8 @@ app.Use(async (context, next) =>
     context.Items["csp-nonce"] = nonce;
 
     var scriptSrc = isDev
-        ? $"'self' 'unsafe-inline' 'nonce-{nonce}' https://cdn.jsdelivr.net https://code.jquery.com"
-        : $"'self' 'nonce-{nonce}' https://cdn.jsdelivr.net https://code.jquery.com";
+        ? $"'self' 'unsafe-inline' 'nonce-{nonce}'"
+        : $"'self' 'nonce-{nonce}'";
 
     var connectSrc = isDev
         ? "'self' ws://localhost:* wss://localhost:* http://localhost:* https://localhost:*"
@@ -157,8 +157,8 @@ app.Use(async (context, next) =>
     headers["Content-Security-Policy"] =
         $"default-src 'self'; " +
         $"script-src {scriptSrc}; " +
-        $"style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://fonts.googleapis.com; " +
-        $"font-src 'self' https://fonts.gstatic.com https://cdn.jsdelivr.net; " +
+        $"style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; " +
+        $"font-src 'self' https://fonts.gstatic.com; " +
         $"img-src 'self' data: https://covers.openlibrary.org https://archive.org https://*.archive.org https://cdn-icons-png.flaticon.com; " +
         $"connect-src {connectSrc}; " +
         $"frame-ancestors 'none'; " +

@@ -72,7 +72,7 @@ namespace BookDiary.Controllers
         }
 
         [HttpGet("Journal/Export")]
-        public async Task<IActionResult> ExportDiary(string filter = "all", string theme = "floral", DateTime? from = null, DateTime? to = null)
+        public async Task<IActionResult> ExportDiary(string filter = "all", string theme = "bookroot", DateTime? from = null, DateTime? to = null)
         {
             var result = await _exportService.GenerateHtmlExport(User.Identity?.Name, filter, theme, from, to);
 

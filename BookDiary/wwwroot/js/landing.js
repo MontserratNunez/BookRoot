@@ -3,7 +3,7 @@
   document.documentElement.classList.add('js');
 
   // Cabecera: sombra al hacer scroll
-  var nav = document.querySelector('.nav');
+  var nav = document.querySelector('.sitebar');
   var onScroll = function () { nav.classList.toggle('is-scrolled', window.scrollY > 8); };
   onScroll(); window.addEventListener('scroll', onScroll, { passive: true });
 

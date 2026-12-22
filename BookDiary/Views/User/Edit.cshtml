@@ -1,111 +1,58 @@
 @using Application.ViewModels.User
 @model EditProfileViewModel
 @{
-    ViewData["Title"] = "Editar Perfil";
+    ViewData["Title"] = "Editar perfil";
 }
 
-<style>
-    .edit-profile-card {
-        background-color: #ffffff;
-        border: 1px solid var(--br-border);
-        border-radius: 12px;
-        box-shadow: 0 4px 20px rgba(43, 38, 35, 0.04);
-    }
-
-    .form-control:focus {
-        border-color: var(--br-amber, #c87d55);
-        box-shadow: 0 0 0 0.25rem rgba(200, 125, 85, 0.15);
-    }
-</style>
-
-<div class="py-4" style="max-width: 650px; margin: 0 auto;">
-
-    <div class="text-center mb-4">
-        <h1 class="display-6 font-serif fw-bold mb-2" style="color: var(--br-ink);">Editar Datos de Perfil</h1>
+<div class="narrow">
+    <div class="page__head">
+        <div>
+            <h1 class="display">Editar datos de perfil</h1>
+        </div>
     </div>
 
     @if (TempData["Success"] != null)
     {
-        <div class="alert alert-success alert-dismissible fade show d-flex align-items-center gap-2 mb-4 shadow-sm" role="alert" style="border-radius: 8px;">
-            <i class="bi bi-check-circle-fill flex-shrink-0 fs-5"></i>
-            <div>@TempData["Success"]</div>
-            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-        </div>
+        <br-alert type="ok" dismissible class="mb-4">@TempData["Success"]</br-alert>
     }
 
     @if (TempData["Error"] != null)
     {
-        <div class="alert alert-danger alert-dismissible fade show d-flex align-items-center gap-2 mb-4 shadow-sm" role="alert" style="border-radius: 8px;">
-            <i class="bi bi-exclamation-triangle-fill flex-shrink-0 fs-5"></i>
-            <div>@TempData["Error"]</div>
-            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-        </div>
+        <br-alert type="error" dismissible class="mb-4">@TempData["Error"]</br-alert>
     }
 
-    <div asp-validation-summary="ModelOnly" class="alert alert-danger mb-4 shadow-sm" role="alert" style="border-radius: 8px; display: none;"></div>
-
-    <div class="edit-profile-card p-4 p-md-5 mb-4">
+    <div class="card setting-card">
         <form asp-action="Edit" method="post">
 
-            <div class="mb-4">
-                <label asp-for="Username" class="form-label font-serif fw-bold text-dark d-flex align-items-center gap-2 mb-2">
-                    <i class="bi bi-at text-amber"></i>
-                    Nombre de usuario
-                </label>
-                <div class="input-group">
-                    <span class="input-group-text bg-light text-muted border-end-0" style="border-color: var(--br-border);">@@</span>
-                    <input asp-for="Username"
-                           type="text"
-                           class="form-control border-start-0 ps-1"
-                           placeholder="tu_nombre_usuario"
-                           style="border-color: var(--br-border);" />
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+            <div class="field mb-4">
+                <label asp-for="Username">Nombre de usuario</label>
+                <div class="fld">
+                    <span class="at" aria-hidden="true">@@</span>
+                    <input asp-for="Username" type="text" class="form-control" placeholder="tu_nombre_usuario" autocomplete="username" aria-describedby="username-hint" />
                 </div>
-                <div class="form-text text-muted small mt-1">
-                    Este es tu identificador único en la comunidad.
-                </div>
-                <span asp-validation-for="Username" class="text-danger small mt-1 d-block fw-semibold"></span>
+                <div class="hint" id="username-hint">Este es tu identificador único en la comunidad.</div>
+                <span asp-validation-for="Username" class="field__error"></span>
             </div>
 
-            <div class="mb-4">
-                <label asp-for="Bio" class="form-label font-serif fw-bold text-dark d-flex align-items-center gap-2 mb-2">
-                    <i class="bi bi-card-text text-amber"></i>
-                    Biografía <span class="text-muted fw-normal small">(Opcional)</span>
-                </label>
-                <textarea asp-for="Bio"
-                          rows="4"
-                          class="form-control"
-                          placeholder="Cuéntanos un poco sobre tus géneros, autores o hábitos de lectura favoritos..."
-                          style="border-color: var(--br-border); resize: vertical;"></textarea>
-                <div class="form-text text-muted small mt-1">
-                    Una breve descripción que aparecerá públicamente en tu perfil.
-                </div>
-                <span asp-validation-for="Bio" class="text-danger small mt-1 d-block fw-semibold"></span>
+            <div class="field mb-4">
+                <label asp-for="Bio">Biografía <span style="text-transform: none; letter-spacing: 0; font-weight: 500;">(opcional)</span></label>
+                <textarea asp-for="Bio" rows="4" class="form-control" placeholder="Cuéntanos un poco sobre tus géneros, autores o hábitos de lectura favoritos…" aria-describedby="bio-hint" style="resize: vertical;"></textarea>
+                <div class="hint" id="bio-hint">Una breve descripción que aparecerá públicamente en tu perfil.</div>
+                <span asp-validation-for="Bio" class="field__error"></span>
             </div>
 
-            <hr class="my-4" style="border-color: var(--br-border);" />
-
-            <div class="d-flex align-items-center justify-content-end gap-2">
-                <a asp-controller="User" asp-action="Profile" class="btn btn-outline-secondary fw-semibold px-4" style="border-color: var(--br-border); color: var(--br-ink);">
-                    <i class="bi bi-x-circle me-1"></i> Volver atrás
-                </a>
-                <button type="submit" class="btn text-white fw-semibold px-4" style="background-color: var(--br-amber, #c87d55); border: none;">
-                    <i class="bi bi-check2 me-1"></i> Guardar Cambios
+            <div class="form-actions">
+                <a asp-controller="User" asp-action="Profile" class="btn btn-outline-primary">Volver atrás</a>
+                <button type="submit" class="btn btn-primary">
+                    <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"></use></svg>Guardar cambios
                 </button>
             </div>
         </form>
     </div>
-
 </div>
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
-    <script nonce="@Context.Items["csp-nonce"]">
-        
-        document.addEventListener("DOMContentLoaded", function () {
-            const summary = document.querySelector("[asp-validation-summary]");
-            if (summary && summary.querySelectorAll("li").length > 0) {
-                summary.style.display = "block";
-            }
-        });
-    </script>
 }

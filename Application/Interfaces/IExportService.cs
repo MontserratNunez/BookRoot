@@ -4,6 +4,6 @@ namespace Application.Interfaces
 {
     public interface IExportService
     {
-        Task<Result<string>> GenerateHtmlExport(string username, string filter, string theme = "floral", DateTime? from = null, DateTime? to = null);
+        Task<Result<string>> GenerateHtmlExport(string username, string filter, string theme = "bookroot", DateTime? from = null, DateTime? to = null);
     }
 }

@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Componentes · BookRoot</title>
+  <link rel="icon" type="image/png" href="../BookDiary/wwwroot/favicon.png" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..800,0..100;1,9..144,300..800,0..100&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Misma cascada que la aplicación (_Layout) -->
+  <link rel="stylesheet" href="../BookDiary/wwwroot/lib/bootstrap/dist/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="../BookDiary/wwwroot/css/tokens.css" />
+  <link rel="stylesheet" href="../BookDiary/wwwroot/css/shell.css" />
+  <link rel="stylesheet" href="../BookDiary/wwwroot/css/theme.css" />
+  <link rel="stylesheet" href="../BookDiary/wwwroot/css/components.css" />
+  <style>
+    /* Solo para esta página de documentación */
+    .doc { max-width: 1100px; margin: 0 auto; padding: 2rem 1.5rem 5rem; }
+    .doc h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); margin: .4rem 0 .6rem; }
+    .doc section { margin-top: 3.2rem; scroll-margin-top: 1rem; }
+    .doc h2 { font-size: 1.9rem; padding-bottom: .5rem; border-bottom: 1px solid var(--line); margin-bottom: 1.2rem; }
+    .doc h3 { font-family: var(--sans); font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-soft); margin: 1.6rem 0 .7rem; }
+    .doc code { background: var(--paper-2); padding: .1rem .4rem; border-radius: 6px; font-size: .85em; }
+    .row-flex { display: flex; flex-wrap: wrap; gap: .8rem; align-items: center; }
+    .grid-auto { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 1.4rem; }
+    .toc { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1rem 0 0; }
+    .toc a { text-decoration: none; }
+    .note { font-size: .9rem; color: var(--ink-soft); margin: -.4rem 0 1rem; }
+  </style>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5M5.5 10v10h13V10"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5zM5 19.5A1.5 1.5 0 0 0 6.5 21H19v-3"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></symbol>
+  <symbol id="i-journal" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v18M12 8h4M12 12h4"/></symbol>
+  <symbol id="i-logout" viewBox="0 0 24 24"><path d="M10 4H5v16h5M14 8l4 4-4 4M18 12H9"/></symbol>
+  <symbol id="i-pencil" viewBox="0 0 24 24"><path d="m4 20 1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19z"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.6 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M7 3h10v18l-5-3.5L7 21z"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.4-3.6 3-5.5 6.5-5.5s6.1 1.9 6.5 5.5M17 11a3 3 0 1 0-1-5.8M18 14.8c2 .6 3.3 2.3 3.6 5.2"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M5.6 18.4l1.8-1.8M16.6 7.4l1.8-1.8"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4 2.8 19.5h18.4zM12 10v4.5M12 17.2h.01"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8h.01"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13M10 11v5M14 11v5"/></symbol>
+  <symbol id="i-inbox" viewBox="0 0 24 24"><path d="M3 13l3-8h12l3 8v6H3zM3 13h5l1.5 2.5h5L16 13h5"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></symbol>
+  </svg>
+
+  <main class="doc" id="contenido" tabindex="-1">
+    <span class="eyebrow">Biblioteca de componentes · Fase V2</span>
+    <h1 class="display">Componentes de BookRoot</h1>
+    <p class="note">Esta página usa los CSS reales de la aplicación (<code>tokens → shell → theme → components</code>), así que refleja exactamente lo que verá el usuario. Referencia completa en <code>docs/desing.md</code> §14.</p>
+    <nav class="toc" aria-label="Índice">
+      <a class="pill" href="#botones">Botones</a><a class="pill" href="#formularios">Formularios</a><a class="pill" href="#tarjetas">Tarjetas</a><a class="pill" href="#portadas">Portadas</a>
+      <a class="pill" href="#estrellas">Estrellas</a><a class="pill" href="#avatares">Avatares</a><a class="pill" href="#etiquetas">Etiquetas y medallas</a><a class="pill" href="#alertas">Alertas y avisos</a>
+      <a class="pill" href="#dialogo">Diálogo</a><a class="pill" href="#paginacion">Paginación</a><a class="pill" href="#estados">Estados</a><a class="pill" href="#filas">Fila de libro</a>
+    </nav>
+
+    <!-- ═══ BOTONES ═══ -->
+    <section id="botones">
+      <h2>Botones</h2>
+      <p class="note">API compatible con Bootstrap: <code>.btn</code> + variante. Los alias antiguos <code>.btn-br-*</code> ya se retiraron.</p>
+      <h3>Variantes</h3>
+      <div class="row-flex">
+        <button class="btn btn-primary">Primario</button>
+        <button class="btn btn-outline-primary">Contorno</button>
+        <button class="btn btn-soft">Suave</button>
+        <button class="btn btn-secondary">Secundario</button>
+        <button class="btn btn-danger">Peligro</button>
+        <button class="btn btn-outline-danger">Peligro (contorno)</button>
+        <button class="btn btn-warning">Aviso</button>
+      </div>
+      <h3>Tamaños</h3>
+      <div class="row-flex">
+        <button class="btn btn-primary btn-sm">Pequeño</button>
+        <button class="btn btn-primary">Normal</button>
+        <button class="btn btn-primary btn-lg">Grande</button>
+        <button class="btn btn-soft btn-icon" aria-label="Editar"><svg class="icon" aria-hidden="true"><use href="#i-pencil"></use></svg></button>
+      </div>
+      <h3>Con icono y estados</h3>
+      <div class="row-flex">
+        <button class="btn btn-primary"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>Marcar como leído</button>
+        <button class="btn btn-outline-primary"><svg class="icon" aria-hidden="true"><use href="#i-bookmark"></use></svg>Agregar a pendiente</button>
+        <button class="btn btn-soft"><svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg>Agregar a lista</button>
+        <button class="btn btn-primary" disabled>Deshabilitado</button>
+      </div>
+    </section>
+
+    <!-- ═══ FORMULARIOS ═══ -->
+    <section id="formularios">
+      <h2>Formularios</h2>
+      <div class="row">
+        <div class="col-md-6">
+          <div class="field mb-3"><label for="f1">Nombre de usuario</label><input class="form-control" id="f1" value="demo" /><span class="field__help">Cómo te verán los demás lectores.</span></div>
+          <div class="field mb-3"><label for="f2">Correo electrónico</label><input class="form-control is-invalid" id="f2" value="no-es-un-correo" aria-describedby="f2e" /><span class="field__error" id="f2e">Escribe un correo válido.</span></div>
+          <div class="field mb-3"><label for="f3">Contraseña</label><input class="form-control is-valid" id="f3" type="password" value="secreta123" /></div>
+          <div class="field mb-3"><label for="f4">Tipo</label><select class="form-select" id="f4"><option>Libros</option><option>Usuarios</option></select></div>
+        </div>
+        <div class="col-md-6">
+          <div class="field mb-3"><label for="f5">Biografía</label><textarea class="form-control" id="f5" placeholder="Cuéntanos qué lees…"></textarea></div>
+          <div class="form-check mb-3"><input class="form-check-input" type="checkbox" id="f6" checked /><label class="form-check-label" for="f6">Recordarme en este equipo</label></div>
+          <div class="mb-3">
+            <fieldset class="rate"><input type="radio" name="r" id="r5"><label for="r5" title="5 estrellas"><span class="sr-only">5 estrellas</span>★</label><input type="radio" name="r" id="r4"><label for="r4" title="4 estrellas"><span class="sr-only">4 estrellas</span>★</label><input type="radio" name="r" id="r3" checked><label for="r3" title="3 estrellas"><span class="sr-only">3 estrellas</span>★</label><input type="radio" name="r" id="r2"><label for="r2" title="2 estrellas"><span class="sr-only">2 estrellas</span>★</label><input type="radio" name="r" id="r1"><label for="r1" title="1 estrella"><span class="sr-only">1 estrella</span>★</label><legend>Tu calificación</legend></fieldset>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ TARJETAS ═══ -->
+    <section id="tarjetas">
+      <h2>Tarjetas</h2>
+      <div class="row g-3">
+        <div class="col-md-6"><div class="card p-4"><div class="rowbook__title mb-1">Tarjeta básica</div><p class="mb-0">Superficie crema, borde sutil y sombra suave.</p></div></div>
+        <div class="col-md-6"><div class="card card--lift p-4"><div class="rowbook__title mb-1">Con elevación (<code>.card--lift</code>)</div><p class="mb-0">Se eleva al pasar el cursor.</p></div></div>
+      </div>
+    </section>
+
+    <!-- ═══ PORTADAS ═══ -->
+    <section id="portadas">
+      <h2>Portada de libro</h2>
+      <p class="note">Respaldo CSS único. Tag Helper: <code>&lt;br-cover title="…" author="…" src="…" size="md" /&gt;</code>. El color se deduce del título (estable).</p>
+      <h3>Colores</h3>
+      <div class="grid-auto">
+        <div class="cover cover--wine" role="img" aria-label="Portada"><div class="cover__title">El alquimista</div><div class="cover__author">Paulo Coelho</div></div>
+        <div class="cover cover--rust" role="img" aria-label="Portada"><div class="cover__title">Dune</div><div class="cover__author">Frank Herbert</div></div>
+        <div class="cover cover--plum" role="img" aria-label="Portada"><div class="cover__title">Fundación</div><div class="cover__author">Isaac Asimov</div></div>
+        <div class="cover cover--moss" role="img" aria-label="Portada"><div class="cover__title">Los juegos del hambre</div><div class="cover__author">Suzanne Collins</div></div>
+        <div class="cover cover--brown" role="img" aria-label="Portada"><div class="cover__title">El hobbit</div><div class="cover__author">J. R. R. Tolkien</div></div>
+        <div class="cover cover--ochre" role="img" aria-label="Portada"><div class="cover__title">La sombra del viento</div><div class="cover__author">Carlos Ruiz Zafón</div></div>
+      </div>
+      <h3>Tamaños</h3>
+      <div class="row-flex" style="align-items:flex-end">
+        <div style="width:38px"><div class="cover cover--wine cover--sm" role="img" aria-label="Portada"><div class="cover__title">Alq.</div></div></div>
+        <div style="width:150px"><div class="cover cover--rust" role="img" aria-label="Portada"><div class="cover__title">Dune</div><div class="cover__author">Frank Herbert</div></div></div>
+        <div style="width:260px"><div class="cover cover--plum cover--lg" role="img" aria-label="Portada"><div class="cover__title">Fundación</div><div class="cover__author">Isaac Asimov</div></div></div>
+      </div>
+    </section>
+
+    <!-- ═══ ESTRELLAS ═══ -->
+    <section id="estrellas">
+      <h2>Estrellas</h2>
+      <p class="note">Tag Helper: <code>&lt;br-stars value="4.5" show-value /&gt;</code>. Siempre con texto accesible.</p>
+      <div class="row-flex" style="gap:2rem">
+        <span class="stars" role="img" aria-label="Valoración: 5 de 5 estrellas">★★★★★</span>
+        <span class="stars" role="img" aria-label="Valoración: 4 de 5 estrellas">★★★★<span class="stars__off">★</span></span>
+        <span class="stars" role="img" aria-label="Valoración: 2 de 5 estrellas">★★<span class="stars__off">★★★</span></span>
+        <span class="stars stars--lg" role="img" aria-label="Valoración: 4,7 de 5 estrellas">★★★★★ <span class="text-muted" aria-hidden="true">4,7</span></span>
+        <span class="text-muted small">Sin valorar</span>
+      </div>
+    </section>
+
+    <!-- ═══ AVATARES ═══ -->
+    <section id="avatares">
+      <h2>Avatares</h2>
+      <p class="note">Tag Helper: <code>&lt;br-avatar src="…" name="demo" size="lg" /&gt;</code>. Sin imagen muestra la inicial.</p>
+      <div class="row-flex" style="gap:1.4rem">
+        <img class="avatar avatar--sm" src="../BookDiary/wwwroot/images/profile-images/llama.png" alt="" /><img class="avatar" src="../BookDiary/wwwroot/images/profile-images/lion.png" alt="" /><img class="avatar avatar--lg" src="../BookDiary/wwwroot/images/profile-images/penguin.png" alt="" /><img class="avatar avatar--xl" src="../BookDiary/wwwroot/images/profile-images/hippo.png" alt="" />
+        <span class="avatar avatar--sm avatar--initial" aria-hidden="true">A</span><span class="avatar avatar--initial" aria-hidden="true">D</span><span class="avatar avatar--lg avatar--initial" aria-hidden="true">E</span>
+      </div>
+    </section>
+
+    <!-- ═══ ETIQUETAS Y MEDALLAS ═══ -->
+    <section id="etiquetas">
+      <h2>Etiquetas y medallas</h2>
+      <div class="row-flex mb-4"><span class="pill">14 libros</span><span class="pill"><svg class="icon" aria-hidden="true"><use href="#i-clock"></use></svg>hace 2 días</span><span class="pill">Prototipo</span></div>
+      <h3>Medallas de logro (arte real de <code>wwwroot/images/badges</code>)</h3>
+      <p class="note">Tag Helper: <code>&lt;br-medal src="/images/badges/badge-05.svg" name="Lector Constante" earned="@fecha" /&gt;</code>. Proporción 5:6: nunca recortar. Bloqueada: <code>locked</code>.</p>
+      <div class="row-flex" style="align-items:flex-start;gap:1.2rem">
+        <div class="medal"><img class="medal__img" alt="" width="96" height="115" src="../BookDiary/wwwroot/images/badges/badge-01.svg" /><div class="medal__name">Primera Lectura</div><time class="medal__date" datetime="2026-12-12">12 dic 2026</time></div>
+        <div class="medal"><img class="medal__img" alt="" width="96" height="115" src="../BookDiary/wwwroot/images/badges/badge-05.svg" /><div class="medal__name">Lector Constante</div><time class="medal__date" datetime="2026-12-12">12 dic 2026</time></div>
+        <div class="medal"><img class="medal__img" alt="" width="96" height="115" src="../BookDiary/wwwroot/images/badges/badge-10.svg" /><div class="medal__name">Club de los 10</div><time class="medal__date" datetime="2026-12-12">12 dic 2026</time></div>
+        <div class="medal medal--off"><img class="medal__img" alt="" width="96" height="115" src="../BookDiary/wwwroot/images/badges/badge-25.svg" /><div class="medal__name">Ratón de Biblioteca</div><span class="sr-only">(sin conseguir)</span></div>
+        <div class="medal medal--off"><img class="medal__img" alt="" width="96" height="115" src="../BookDiary/wwwroot/images/badges/badge-50.svg" /><div class="medal__name">Bibliófilo</div><span class="sr-only">(sin conseguir)</span></div>
+        <div class="medal medal--off"><img class="medal__img" alt="" width="96" height="115" src="../BookDiary/wwwroot/images/badges/badge-100.svg" /><div class="medal__name">Centenario de Páginas</div><span class="sr-only">(sin conseguir)</span></div>
+        <div class="medal"><span class="medal__disc" aria-hidden="true"><svg class="icon" focusable="false"><use href="#i-star"></use></svg></span><div class="medal__name">Sin imagen (respaldo)</div></div>
+      </div>
+    </section>
+
+    <!-- ═══ ALERTAS ═══ -->
+    <section id="alertas">
+      <h2>Alertas y avisos</h2>
+      <p class="note">Tag Helper: <code>&lt;br-alert type="ok|error|warning|info" dismissible&gt;…&lt;/br-alert&gt;</code>. Aviso flotante: <code>BR.toast('Texto', 'ok')</code>.</p>
+      <div class="alert alert-success" role="status"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><div>Libro añadido a tu diario.</div></div>
+      <div class="alert alert-danger" role="alert"><svg class="icon" aria-hidden="true"><use href="#i-alert"></use></svg><div>No se pudo guardar. Inténtalo de nuevo.</div></div>
+      <div class="alert alert-warning" role="status"><svg class="icon" aria-hidden="true"><use href="#i-alert"></use></svg><div>Tu sesión caducará pronto.</div></div>
+      <div class="alert alert-info" role="status"><svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg><div>Puedes crear hasta 10 listas.</div></div>
+      <div class="row-flex mt-3">
+        <button class="btn btn-soft btn-sm" id="t-ok">Aviso de éxito</button>
+        <button class="btn btn-soft btn-sm" id="t-err">Aviso de error</button>
+        <button class="btn btn-soft btn-sm" id="t-info">Aviso informativo</button>
+      </div>
+    </section>
+
+    <!-- ═══ DIÁLOGO ═══ -->
+    <section id="dialogo">
+      <h2>Diálogo</h2>
+      <p class="note"><code>&lt;dialog class="dlg"&gt;</code> nativo: foco atrapado, <kbd>Esc</kbd> y clic en el fondo cierran. Se abre con <code>data-dialog-open</code>.</p>
+      <div class="row-flex">
+        <button class="btn btn-primary" data-dialog-open="dlg-demo">Abrir diálogo</button>
+        <button class="btn btn-outline-danger" data-dialog-open="dlg-peligro"><svg class="icon" aria-hidden="true"><use href="#i-trash"></use></svg>Eliminar lista</button>
+      </div>
+      <dialog class="dlg" id="dlg-demo" aria-labelledby="dlg-demo-t">
+        <div class="dlg__head"><h2 id="dlg-demo-t">Finalizar lectura</h2><p>Dune</p></div>
+        <div class="dlg__body">
+          <div class="field"><label for="d-fecha">Fecha en que lo terminaste (opcional)</label><input class="form-control" id="d-fecha" type="date" /></div>
+          <fieldset class="rate"><input type="radio" name="dr" id="dr5"><label for="dr5"><span class="sr-only">5 estrellas</span>★</label><input type="radio" name="dr" id="dr4"><label for="dr4"><span class="sr-only">4 estrellas</span>★</label><input type="radio" name="dr" id="dr3"><label for="dr3"><span class="sr-only">3 estrellas</span>★</label><input type="radio" name="dr" id="dr2"><label for="dr2"><span class="sr-only">2 estrellas</span>★</label><input type="radio" name="dr" id="dr1"><label for="dr1"><span class="sr-only">1 estrella</span>★</label><legend>Tu calificación (opcional)</legend></fieldset>
+        </div>
+        <div class="dlg__foot"><button class="btn btn-soft" data-dialog-close>Cancelar</button><button class="btn btn-primary" data-dialog-close>Guardar registro</button></div>
+      </dialog>
+      <dialog class="dlg dlg--danger" id="dlg-peligro" aria-labelledby="dlg-peligro-t">
+        <div class="dlg__head"><h2 id="dlg-peligro-t">Eliminar lista</h2></div>
+        <div class="dlg__body"><p class="mb-0">Se eliminará <strong>Pendientes</strong> con sus 4 libros. Esta acción no se puede deshacer.</p></div>
+        <div class="dlg__foot"><button class="btn btn-soft" data-dialog-close autofocus>Cancelar</button><button class="btn btn-danger" data-dialog-close>Sí, eliminar</button></div>
+      </dialog>
+    </section>
+
+    <!-- ═══ PAGINACIÓN ═══ -->
+    <section id="paginacion">
+      <h2>Paginación y "cargar más"</h2>
+      <ul class="pager"><li><a href="#paginacion" aria-label="Anterior"><svg class="icon" aria-hidden="true"><use href="#i-left"></use></svg></a></li><li><a href="#paginacion">1</a></li><li><a href="#paginacion" aria-current="page">2</a></li><li><a href="#paginacion">3</a></li><li><span aria-hidden="true">…</span></li><li><a href="#paginacion">8</a></li><li><a href="#paginacion" aria-label="Siguiente"><svg class="icon" aria-hidden="true"><use href="#i-right"></use></svg></a></li></ul>
+      <div class="more"><button class="btn btn-soft">Cargar más lecturas</button></div>
+    </section>
+
+    <!-- ═══ ESTADOS ═══ -->
+    <section id="estados">
+      <h2>Estados: vacío y carga</h2>
+      <p class="note">Tag Helper: <code>&lt;br-empty icon="users" title="…"&gt;texto y acción&lt;/br-empty&gt;</code>.</p>
+      <div class="row g-3">
+        <div class="col-md-6"><div class="empty"><svg class="icon" aria-hidden="true"><use href="#i-users"></use></svg><div class="empty__title">Aún no sigues a nadie</div><p>Cuando sigas a otros lectores, sus lecturas aparecerán aquí.</p><a class="btn btn-primary btn-sm" href="#estados">Descubrir lectores</a></div></div>
+        <div class="col-md-6"><div class="empty"><svg class="icon" aria-hidden="true"><use href="#i-inbox"></use></svg><div class="empty__title">Tu diario está vacío</div><p>Marca un libro como leído y aparecerá aquí.</p><a class="btn btn-primary btn-sm" href="#estados">Buscar libros</a></div></div>
+      </div>
+      <h3>Esqueletos de carga</h3>
+      <div class="row g-3" aria-busy="true">
+        <div class="col-md-6"><div class="card p-3 d-flex flex-row gap-3"><div class="skeleton skeleton--avatar"></div><div class="flex-grow-1 d-grid gap-2"><div class="skeleton skeleton--text" style="width:40%"></div><div class="skeleton skeleton--text" style="width:85%"></div></div></div></div>
+        <div class="col-md-6"><div class="d-flex gap-3"><div style="width:90px"><div class="skeleton skeleton--cover"></div></div><div style="width:90px"><div class="skeleton skeleton--cover"></div></div><div style="width:90px"><div class="skeleton skeleton--cover"></div></div></div></div>
+      </div>
+    </section>
+
+    <!-- ═══ FILA DE LIBRO ═══ -->
+    <section id="filas">
+      <h2>Fila de libro</h2>
+      <div class="card">
+        <div class="rowbook"><div class="cover cover--sm cover--wine" aria-hidden="true"><div class="cover__title">Alq.</div></div><div><div class="rowbook__title">El alquimista</div><small>Paulo Coelho</small></div><span class="stars" role="img" aria-label="5 de 5">★★★★★</span><time datetime="2026-12-12">12 dic 2026</time></div>
+        <div class="rowbook"><div class="cover cover--sm cover--ochre" aria-hidden="true"><div class="cover__title">Som.</div></div><div><div class="rowbook__title">La sombra del viento</div><small>Carlos Ruiz Zafón</small></div><span class="stars" role="img" aria-label="3 de 5">★★★<span class="stars__off">★★</span></span><time datetime="2026-12-03">3 dic 2026</time></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="../BookDiary/wwwroot/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../BookDiary/wwwroot/js/ui.js"></script>
+  <script>
+    document.getElementById('t-ok').onclick = function () { BR.toast('Libro añadido a tu diario.', 'ok'); };
+    document.getElementById('t-err').onclick = function () { BR.toast('No se pudo guardar. Inténtalo de nuevo.', 'error'); };
+    document.getElementById('t-info').onclick = function () { BR.toast('Has alcanzado el máximo de 10 listas.', 'info'); };
+  </script>
+</body>
+</html>

@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Crear cuenta · BookRoot (propuesta)</title>
+  <meta name="theme-color" content="#2b1018" />
+  <link rel="icon" type="image/png" href="../BookDiary/wwwroot/favicon.png" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..800,0..100;1,9..144,300..800,0..100&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Misma cascada que _Layout -->
+  <link rel="stylesheet" href="../BookDiary/wwwroot/lib/bootstrap/dist/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="../BookDiary/wwwroot/css/site.css" />
+  <link rel="stylesheet" href="../BookDiary/wwwroot/css/tokens.css" />
+  <link rel="stylesheet" href="../BookDiary/wwwroot/css/shell.css" />
+  <link rel="stylesheet" href="../BookDiary/wwwroot/css/theme.css" />
+  <link rel="stylesheet" href="../BookDiary/wwwroot/css/components.css" />
+  <style>
+    /* ═════ PROPUESTA · Layout de autenticación (candidato a .auth en components.css) ═════ */
+    body.auth { background: #2b1018; color: var(--cream); display: flex; flex-direction: column; min-height: 100vh; }
+
+    /* Fondo: muro de estanterías (decorativo). Capa 1 = imagen; capa 2 = velo para legibilidad */
+    .auth__bg { position: fixed; inset: 0; z-index: -2; background: #2b1018 url("img/fondo-estanterias.svg") center / cover no-repeat; }
+    .auth__veil {
+      position: fixed; inset: 0; z-index: -1; pointer-events: none;
+      background:
+        radial-gradient(ellipse 60% 68% at 50% 52%, rgba(43, 24, 16, .46) 0%, rgba(43, 24, 16, .58) 55%, rgba(26, 13, 7, .84) 100%),
+        linear-gradient(180deg, rgba(26, 13, 7, .55) 0%, rgba(26, 13, 7, 0) 22%, rgba(26, 13, 7, 0) 78%, rgba(26, 13, 7, .65) 100%);
+    }
+    body.auth.fondo-pasillo .auth__bg { background-image: url("img/fondo-pasillo.svg"); }
+    body.auth.fondo-pasillo .auth__veil { background: radial-gradient(ellipse 58% 66% at 50% 52%, rgba(26, 13, 7, .38) 0%, rgba(26, 13, 7, .66) 60%, rgba(26, 13, 7, .9) 100%); }
+
+    /* Cabecera sobre el fondo */
+    .auth__top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.1rem clamp(1rem, 4vw, 2.5rem); }
+    .auth__top .brand { color: var(--cream) !important; text-shadow: 0 2px 14px rgba(0, 0, 0, .6); }
+    .auth__top .brand i { color: var(--ochre); }
+    .auth__link { color: var(--cream); font-size: .8rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; text-decoration: none; padding: .55rem .9rem; border-radius: 999px; border: 2px solid rgba(252, 245, 231, .45); background: rgba(43, 24, 16, .45); backdrop-filter: blur(4px); }
+    .auth__link:hover { background: var(--cream); color: var(--burgundy-deep); border-color: var(--cream); }
+
+    /* Tarjeta */
+    .auth__main { flex: 1; display: grid; place-items: center; padding: 1rem 1rem 2.5rem; }
+    .auth__card { width: min(460px, 100%); background: var(--cream); color: var(--ink); border-radius: 20px; border: 1px solid rgba(252, 245, 231, .6); padding: clamp(1.6rem, 4vw, 2.4rem); box-shadow: 0 40px 80px -24px rgba(0, 0, 0, .75), 0 0 0 8px rgba(252, 245, 231, .08); }
+    .auth__head { text-align: center; margin-bottom: 1.5rem; }
+    .auth__head h1 { font-size: clamp(2rem, 6vw, 2.6rem); margin: .55rem 0 0; }
+    .auth__head .eyebrow::after { content: ""; width: 34px; height: 2px; background: currentColor; border-radius: 2px; }
+    .auth__lead { margin: .6rem 0 0; color: var(--ink-soft); font-size: .98rem; }
+
+    /* Campo con icono (candidato a componente .input-icon) */
+    .fld { position: relative; }
+    .fld > .icon { position: absolute; left: .95rem; top: 50%; transform: translateY(-50%); color: var(--ink-soft); pointer-events: none; }
+    .fld .form-control { padding-left: 2.8rem; }
+    .fld .fld__toggle { position: absolute; right: .35rem; top: 50%; transform: translateY(-50%); width: 40px; height: 40px; display: grid; place-items: center; border: 0; border-radius: 10px; background: transparent; color: var(--ink-soft); cursor: pointer; }
+    .fld .fld__toggle:hover { background: rgba(43, 24, 16, .08); color: var(--ink); }
+    .fld .fld__toggle .i-hide { display: none; }
+    .fld .fld__toggle[aria-pressed="true"] .i-show { display: none; }
+    .fld .fld__toggle[aria-pressed="true"] .i-hide { display: block; }
+    .fld.has-toggle .form-control { padding-right: 3.2rem; }
+    .auth__card .field { margin-bottom: 1.1rem; }
+    .auth__card .alert { margin-bottom: 1.2rem; }
+    .auth__alt { margin-top: 1.4rem; padding-top: 1.2rem; border-top: 1px solid var(--line); text-align: center; font-size: .92rem; color: var(--ink-soft); }
+    .auth__alt a { font-weight: 700; color: var(--burgundy); text-underline-offset: 3px; margin-left: .3rem; }
+    .auth__terms { margin: 1rem 0 0; font-size: .8rem; color: var(--ink-soft); text-align: center; }
+    .auth__terms a { color: inherit; text-underline-offset: 3px; }
+
+    /* Pie sobre el fondo */
+    .auth__foot { display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem 1.2rem; padding: 0 1rem 1.6rem; font-size: .82rem; }
+    .auth__foot span, .auth__foot a { color: rgba(252, 245, 231, .85); text-shadow: 0 1px 8px rgba(0, 0, 0, .8); }
+    .auth__foot a { text-decoration: none; }
+    .auth__foot a:hover { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+    .auth :focus-visible { outline-color: var(--burgundy); }
+    .auth__top :focus-visible, .auth__foot :focus-visible { outline-color: var(--ochre); }
+
+    /* Entrada suave y única (no hay animación continua que pausar) */
+    @media (prefers-reduced-motion: no-preference) {
+      .auth__card { animation: auth-in .6s cubic-bezier(.2, .8, .2, 1) both; }
+      .auth__bg { animation: auth-zoom 1.6s cubic-bezier(.2, .8, .2, 1) both; }
+    }
+    @keyframes auth-in { from { opacity: 0; transform: translateY(18px) scale(.985); } }
+    @keyframes auth-zoom { from { transform: scale(1.06); opacity: .6; } }
+    @media (max-width: 620px) {
+      .auth__top .brand { font-size: 1.3rem; }
+      .auth__link { padding: .45rem .75rem; font-size: .72rem; }
+    }
+  </style>
+</head>
+<body class="auth">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5M5.5 10v10h13V10"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5zM5 19.5A1.5 1.5 0 0 0 6.5 21H19v-3"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></symbol>
+  <symbol id="i-journal" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v18M12 8h4M12 12h4"/></symbol>
+  <symbol id="i-logout" viewBox="0 0 24 24"><path d="M10 4H5v16h5M14 8l4 4-4 4M18 12H9"/></symbol>
+  <symbol id="i-pencil" viewBox="0 0 24 24"><path d="m4 20 1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19z"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.6 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M7 3h10v18l-5-3.5L7 21z"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.4-3.6 3-5.5 6.5-5.5s6.1 1.9 6.5 5.5M17 11a3 3 0 1 0-1-5.8M18 14.8c2 .6 3.3 2.3 3.6 5.2"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M5.6 18.4l1.8-1.8M16.6 7.4l1.8-1.8"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4 2.8 19.5h18.4zM12 10v4.5M12 17.2h.01"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8h.01"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13M10 11v5M14 11v5"/></symbol>
+  <symbol id="i-inbox" viewBox="0 0 24 24"><path d="M3 13l3-8h12l3 8v6H3zM3 13h5l1.5 2.5h5L16 13h5"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 20c.6-4 3.8-6 7.5-6s6.9 2 7.5 6"/></symbol>
+  <symbol id="i-user-plus" viewBox="0 0 24 24"><circle cx="10" cy="8" r="4"/><path d="M2.5 20c.6-4 3.4-6 7.5-6 1.9 0 3.5.4 4.8 1.2M19 14v6M16 17h6"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6.5L20.5 7"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5M12 14.5v2"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M3 3l18 18M10.6 5.7A9.6 9.6 0 0 1 12 5.5c6 0 9.5 6.5 9.5 6.5a16 16 0 0 1-3 3.7M6.3 7.2A16 16 0 0 0 2.5 12S6 18.5 12 18.5c1.6 0 3-.4 4.3-1M9.9 9.9a3 3 0 0 0 4.2 4.2"/></symbol>
+  </svg>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+
+  <div class="auth__bg" aria-hidden="true"></div>
+  <div class="auth__veil" aria-hidden="true"></div>
+
+  <header class="auth__top">
+    <a class="brand" href="index.html" aria-label="BookRoot, inicio"><span>BookRoot</span></a>
+    <a class="auth__link" href="#">Iniciar sesión</a>
+  </header>
+
+  <main class="auth__main" id="contenido" tabindex="-1">
+    <section class="auth__card" aria-labelledby="titulo">
+      <div class="auth__head">
+        <span class="eyebrow">Únete a BookRoot</span>
+        <h1 class="display" id="titulo">Crear cuenta</h1>
+        <p class="auth__lead">Tu diario social de lectura empieza aquí.</p>
+      </div>
+
+      <!-- Estado de error del servidor (visible con #error para revisarlo) -->
+      <div class="alert alert-danger" role="alert" id="err-summary" hidden>
+        <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-alert"></use></svg>
+        <div>Ese correo ya está registrado. Prueba a <a href="#" style="color:inherit;font-weight:700">iniciar sesión</a>.</div>
+      </div>
+
+      <form method="post" action="#" id="form" novalidate>
+        <div class="field">
+          <label for="username">Nombre de usuario</label>
+          <div class="fld">
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-user"></use></svg>
+            <input class="form-control" id="username" name="Username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required aria-describedby="username-help" />
+          </div>
+          <span class="field__help" id="username-help">Es cómo te verán los demás lectores.</span>
+        </div>
+
+        <div class="field">
+          <label for="email">Correo electrónico</label>
+          <div class="fld">
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-mail"></use></svg>
+            <input class="form-control" id="email" name="Email" type="email" autocomplete="email" placeholder="tu@email.com" required aria-describedby="email-error" />
+          </div>
+          <span class="field__error" id="email-error" hidden></span>
+        </div>
+
+        <div class="field">
+          <label for="password">Contraseña</label>
+          <div class="fld has-toggle">
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lock"></use></svg>
+            <input class="form-control" id="password" name="Password" type="password" autocomplete="new-password" minlength="6" required aria-describedby="password-help" />
+            <button type="button" class="fld__toggle" id="toggle-pass" aria-pressed="false" aria-controls="password" aria-label="Mostrar contraseña">
+              <svg class="icon i-show" aria-hidden="true" focusable="false"><use href="#i-eye"></use></svg>
+              <svg class="icon i-hide" aria-hidden="true" focusable="false"><use href="#i-eye-off"></use></svg>
+            </button>
+          </div>
+          <span class="field__help" id="password-help">Mínimo 6 caracteres.</span>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-lg w-100">
+          <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-user-plus"></use></svg>Crear mi cuenta
+        </button>
+        <p class="auth__terms">Al crear tu cuenta aceptas los <a href="#">Términos</a> y la <a href="#">Política de privacidad</a>.</p>
+
+        <div class="auth__alt">¿Ya tienes una cuenta?<a href="#">Iniciar sesión</a></div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="auth__foot">
+    <span>&copy; 2026 BookRoot</span>
+    <nav aria-label="Legales"><a href="#">Privacidad</a> &nbsp;·&nbsp; <a href="#">Términos</a> &nbsp;·&nbsp; <a href="#">Atribuciones</a></nav>
+  </footer>
+
+  <script>
+    // Mostrar / ocultar contraseña
+    var pass = document.getElementById('password'), tgl = document.getElementById('toggle-pass');
+    tgl.addEventListener('click', function () {
+      var show = pass.type === 'password';
+      pass.type = show ? 'text' : 'password';
+      tgl.setAttribute('aria-pressed', String(show));
+      tgl.setAttribute('aria-label', show ? 'Ocultar contraseña' : 'Mostrar contraseña');
+    });
+    // Revisión de la propuesta: #error muestra los estados de error; ?fondo=pasillo cambia el fondo
+    if (/fondo=pasillo/.test(location.search)) document.body.classList.add('fondo-pasillo');
+    if (location.hash === '#error') {
+      document.getElementById('err-summary').hidden = false;
+      var em = document.getElementById('email'), er = document.getElementById('email-error');
+      em.value = 'lectora@ejemplo.com'; em.classList.add('is-invalid'); em.setAttribute('aria-invalid', 'true');
+      er.hidden = false; er.textContent = 'Este correo ya tiene una cuenta.';
+      document.getElementById('username').value = 'lectora';
+    }
+    document.getElementById('form').addEventListener('submit', function (e) { e.preventDefault(); });
+  </script>
+</body>
+</html>
